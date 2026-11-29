@@ -1,0 +1,17 @@
+# Kanada 2027 – Entwicklungsregeln
+
+Vor jeder Änderung die Projektquelle Kanada-2027-Entwicklerhandbuch.md und den aktuellen Code test/index.html lesen. Testversion ist maßgeblich; Hauptversion nicht ungefragt ändern. Stand bei Einrichtung: 1.20.80.
+
+## Verbindlicher Ablauf
+- Aktuelle Datei samt SHA abrufen, relevante Funktionen und Aufrufstellen prüfen, gezielt ändern, Syntax und Regressionen testen, Version erhöhen, mit aktueller SHA speichern.
+- GitHub-Commit, Deployment und tatsächlichen iPhone-Test getrennt melden.
+- Firebase-Daten unter users/{uid}/travel/ bleiben privat. Keine Zugangsdaten, privaten Sicherungen oder Buchungsdetails committen. IDs, persönliche Einträge und Done-Häkchen erhalten. Datenmigrationen konfliktgeprüft und wiederholbar gestalten.
+- Importvalidatoren im aktuellen Code prüfen: JSON items für Highlights, Unterkünfte, Buchungen, Routen und Tage; activityCards ist ein JSON-kodierter String. Backup und Patch sind getrennte Formate. Bestehende Inhalte nicht ungefragt ersetzen.
+- Tagesplanung ohne Fotos, Offline unverändert, ein Navigationsbereich pro Aktivitätskarte, verständliche Linknamen und vorsichtige Deduplizierung. Packliste und Ersteinkauf kategorisiert. Aktuelles Design erhalten.
+- Möglichst selbstständig gebündelt arbeiten; Rückfragen nur bei notwendiger Entscheidung oder Freigabe.
+
+## Laufende Pflege
+Nach jeder Änderung prüfen, ob diese Datei oder das ausführliche Projekt-Handbuch aktualisiert werden muss. Wesentliche Änderungen an Architektur, Datenstrukturen, Importen, Sicherheit, Designregeln und Funktionen sowie bekannte Fehler und Testgrenzen hier dokumentieren. Bei relevanten Änderungen diese Datei direkt mitpflegen und eine aktualisierte private Projekt-Handbuchdatei bereitstellen. Vor Abschluss größerer Arbeitsschritte Dokumentationsstand prüfen. Keine Hintergrundarbeit versprechen.
+
+## Stand
+1.20.80: zentrale Navigationslisten und bekannte Ortsaliase geprüft; vollständiger Live-Firebase- und externer Linktest offen. Diese Datei ist eine kompakte GitHub-Arbeitsanweisung; das ausführliche Handbuch liegt privat in den Projektquellen.
