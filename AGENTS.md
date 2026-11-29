@@ -99,3 +99,6 @@ Sechs Kachel-*.jpg im Hauptverzeichnis verifiziert. Nur Startkacheln nutzen neue
 
 ### 1.20.107 – Festes Startseitendesign
 Nutzer bestätigt 1.20.106 und wünscht Entfernung des Umschalters. Button und zugehörige lokale Einstellungslogik entfernt; photo-tiles dauerhaft aktiv, alte lokale Einstellung wird ignoriert. Klassische Kacheln bleiben als Ladefehler-Fallback erhalten. Keine Änderung an Bildern, Daten, Navigation oder SW. Syntax und Entfernung aller Umschalterreferenzen geprüft; Deployment und iPhone-Test offen.
+
+### 1.20.108 – Campingplatz-Ausstattung ohne Doppelanzeige
+1.20.107 online auf iPhone bestätigt. campAmenityParts und campSupplyPart teilen Ausstattung in Versorgung und weitere Merkmale. Nur Unterkunftsübersicht nutzt supplyOnly; Tagesplanung behält bisherige vollständige Kurzübersicht. Leerer Detailabschnitt entfällt. Keine Datenmigration, keine SW-Änderung. Synthetische Klassifizierung geprüft; vollständige Syntax-, DOM-, Deployment- und iPhone-Prüfung offen. Ungewöhnliche Freitextformulierungen können abweichend eingeordnet werden. Code-Commit 023ae864b15cfe31592cc4d4d6c344e2c668fa88.
