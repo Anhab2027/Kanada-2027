@@ -2,7 +2,7 @@ const CACHE="kanada-test-shell-v1";
 const shell=new URL("./index.html",self.location.href).href;
 const coast=new URL("../pacific-coast.PNG",self.location.href).href;
 const artwork=new URL("./West-Coast-Roadtrip.jpg",self.location.href).href;
-const banners=["Tagesplanung","Unterkuenfte","Highlights","Packliste","Ersteinkauf"].map(x=>new URL("../"+x+".jpg",self.location.href).href);
+const banners=["Tagesplanung","Unterkuenfte","Highlights","Packliste","Ersteinkauf","Buchungen","Reiseetappen","Reisevorbereitung","Wohnmobiluebernahme","Weiterfahrt","Wohnmobilrueckgabe","Rueckreise"].map(x=>new URL("../"+x+".jpg",self.location.href).href);
 const sdk=["firebase-app.js","firebase-auth.js","firebase-firestore.js"].map(x=>"https://www.gstatic.com/firebasejs/11.10.0/"+x);
 self.addEventListener("install",e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll([shell,...sdk]);try{await c.add(coast);}catch(e){}try{await c.add(artwork);}catch(e){}await Promise.allSettled(banners.map(x=>c.add(x)));await self.skipWaiting();})()));
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
