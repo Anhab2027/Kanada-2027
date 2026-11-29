@@ -24,3 +24,6 @@ Textareas im Tageseditor erlauben vertikales Touch-Scrollen und wachsen mit dem 
 
 ### 1.20.83 – Whistler-Favorit in Tagesplanung
 Importiertes Highlight Panorama-Rundtour am 06.08. explizit mit Whistler Bergprogramm verknüpfen, als geöffneten Plan-A-Abschnitt vor weiteren Highlight-Verweisen anzeigen; Text aus gespeichertem Highlight lesen. Keine Firestore-Schreibvorgänge oder Importänderungen. Namens- und Datumserkennung isoliert getestet; Live-Anzeige und mögliche Doppelanzeige in ergänzender Highlightliste noch prüfen. 1.20.82 mobile Bearbeitung vom Nutzer erfolgreich getestet.
+
+### 1.20.84 – Entschiedener Reiseablauf
+Gewähltes Programm direkt im Hauptablauf anzeigen; abgewählte Optionen in Highlights behalten, nicht in Tagesplanung. Whistler am 06.08.: whistlerChosenCard ergänzt bei erkanntem Favoriten und bekannten alten Programmpunkten den Hauptablauf, erhält andere Schritte und Details; alte gleichwertige Wanderoptionen und zugehörige Highlight-Verweise aus Tagesansicht entfernen. Transformation auch im Bearbeitungsentwurf, Speicherung erst durch Nutzer. Keine automatische Firestore-Migration. JS-Syntax und synthetischer Wiederholbarkeits-/Erhaltungstest bestanden; iPhone-Test offen. 09:00 aus bestehendem Tagesablauf bleibt erhalten, Zeiten vorläufig.
