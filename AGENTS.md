@@ -87,3 +87,6 @@ Nutzer bestätigt 1.20.100 online und offline. Fünf fotorealistische KI-Motive 
 
 ### 1.20.103 – Vollständige Reise-Titelbilder
 Nutzer bestätigt 1.20.102. Sieben zusätzliche KI-JPG im Hauptverzeichnis verifiziert: Buchungen, Reiseetappen, Reisevorbereitung, Wohnmobiluebernahme, Weiterfahrt, Wohnmobilrueckgabe, Rueckreise. Bestehendes Panorama-CSS und Ladefehler-Fallback; clPhoto für geöffnete Kategorien, Wohnmobilübernahme am Elternknopf, Rückreise mit unterem Bildfokus. SW-Bannerliste auf zwölf erweitert. Startseite, technische Bereiche, Daten und Häkchen unverändert. JS-Syntax geprüft; tatsächliche Darstellung, Offline-Cache und Deployment offen.
+
+### 1.20.104 – Reversible Fotokacheln
+Genau sechs vorhandene Startkacheln in unveränderter Reihenfolge und mit unveränderten data-go-Zielen. Vorhandene JPG plus Checklisten.jpg und Wetter.jpg aus Hauptverzeichnis, Upload verifiziert. Bildkacheln standardmäßig aktiv; lokaler Umschalter unter Kacheln, localStorage kanada-photo-tiles, klassische Darstellung und Ladefehler-Fallback erhalten. Checklisten und Wetter mit Hauptbild; Rückreise-Texttitel wieder sichtbar. SW-Bannerliste auf 14 erweitert. Keine Datenmigration, Header, Countdown, Karte und Navigation unverändert. Syntax und Kachelreihenfolge geprüft; iPhone-Bildausschnitte, Bedienung, Offline und Deployment offen.
