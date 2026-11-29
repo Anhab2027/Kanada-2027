@@ -81,3 +81,6 @@ Nutzer bestätigt Darstellung 1.20.99 und wählt statisches Bild statt dynamisch
 
 ### 1.20.101 – KI-Titelbilder
 Nutzer bestätigt 1.20.100 online und offline. Fünf fotorealistische KI-Motive im Hauptverzeichnis, relative Pfade ../ aus test. Tagesplanung, Unterkünfte, Highlights mit Bild im Titel und zugänglicher Textüberschrift als Rückfall; Packliste und Ersteinkauf nur aufgeklappt mit Bild unter Kategorieknopf, dessen Fortschritt erhalten bleibt. Keine Bilder einzelner Tagesaktivitäten oder Unterkünfte. SW precacht fünf Dateien und nutzt vorhandene Cache-Rückfalllogik. Keine Datenänderung. Syntax geprüft; visuelle und Offline-Prüfung auf iPhone offen. Finale Freigabe nach Sichtprüfung.
+
+### 1.20.102 – Einheitliche Titelbilder
+1.20.101 alle fünf Bilder per iPhone-Screenshot bestätigt. Einheitliches CSS-Panorama 2.1:1, volle Breite, object-fit cover mit Fokus 75% vertikal (eingebettete Schrift möglichst erhalten). Packliste und Ersteinkauf bei geöffnetem Zustand Bild im Kategorieknopf, Fortschritt und Pfeil erhalten, Texttitel visuell verborgen nur bei geladenem Bild; bei Ladefehler normaler Titel. Geschlossene Kategorien kompakt. Keine neuen Dateien, keine SW- oder Datenänderung. Syntax geprüft; Bildausschnitt, Bedienung und Offline-Test auf iPhone offen.
