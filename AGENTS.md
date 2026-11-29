@@ -84,3 +84,6 @@ Nutzer bestätigt 1.20.100 online und offline. Fünf fotorealistische KI-Motive 
 
 ### 1.20.102 – Einheitliche Titelbilder
 1.20.101 alle fünf Bilder per iPhone-Screenshot bestätigt. Einheitliches CSS-Panorama 2.1:1, volle Breite, object-fit cover mit Fokus 75% vertikal (eingebettete Schrift möglichst erhalten). Packliste und Ersteinkauf bei geöffnetem Zustand Bild im Kategorieknopf, Fortschritt und Pfeil erhalten, Texttitel visuell verborgen nur bei geladenem Bild; bei Ladefehler normaler Titel. Geschlossene Kategorien kompakt. Keine neuen Dateien, keine SW- oder Datenänderung. Syntax geprüft; Bildausschnitt, Bedienung und Offline-Test auf iPhone offen.
+
+### 1.20.103 – Vollständige Reise-Titelbilder
+Nutzer bestätigt 1.20.102. Sieben zusätzliche KI-JPG im Hauptverzeichnis verifiziert: Buchungen, Reiseetappen, Reisevorbereitung, Wohnmobiluebernahme, Weiterfahrt, Wohnmobilrueckgabe, Rueckreise. Bestehendes Panorama-CSS und Ladefehler-Fallback; clPhoto für geöffnete Kategorien, Wohnmobilübernahme am Elternknopf, Rückreise mit unterem Bildfokus. SW-Bannerliste auf zwölf erweitert. Startseite, technische Bereiche, Daten und Häkchen unverändert. JS-Syntax geprüft; tatsächliche Darstellung, Offline-Cache und Deployment offen.
