@@ -649,7 +649,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 
 </div>
 
-<footer>Kanada 2027 · Version 1.20.93 · Testversion</footer>
+<footer>Kanada 2027 · Version 1.20.94 · Testversion</footer>
 
 </main>
 
@@ -804,24 +804,24 @@ function schematicArrow(path,layer,ferry){let best=0,index=0;for(let i=1;i<path.
 
 function offlineRouteMap(id){
 const box=el(id), ns="http://www.w3.org/2000/svg";
-box.replaceChildren();const svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 360 245");svg.setAttribute("width","100%");svg.setAttribute("height","100%");svg.setAttribute("role","img");svg.setAttribute("aria-label","Schematische Offline-Reiseroute, keine Straßenkarte");
-const add=(tag,attrs,label)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(label)n.textContent=label;svg.append(n);return n;};
-const xy=p=>[(p[1]+126.3)*95+15,(50.45-p[0])*96+12];
-add("rect",{width:360,height:245,rx:10,fill:"#dcecf4"});
+box.replaceChildren();const svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 360 245");svg.setAttribute("width","100%");svg.setAttribute("height",id==="tripMapOffline"?"245":"100%");svg.setAttribute("role","img");svg.setAttribute("aria-label","Schematische Offline-Reiseroute, keine Straßenkarte");
+let target=svg;const add=(tag,attrs,label)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(label)n.textContent=label;target.append(n);return n;};
+const map=add("svg",{x:0,y:0,width:360,height:222,viewBox:"0 0 360 222",overflow:"hidden"});target=map;const xy=p=>[(p[1]+126.3)*95+15,(50.45-p[0])*96+12];
+add("rect",{width:360,height:222,rx:10,fill:"#dcecf4"});
 // Hand-drawn generalized coastlines for orientation only.
 const land=(p)=>add("polygon",{points:p.map(x=>xy(x).join(",")).join(" "),fill:"#dce8d4",stroke:"#a4b9a2","stroke-width":0.8});
 land([[50.6,-126.6],[50.45,-126.1],[50.2,-125.65],[49.95,-125.2],[49.65,-124.9],[49.45,-124.55],[49.32,-124.2],[49.18,-123.95],[48.95,-123.78],[48.78,-123.55],[48.65,-123.38],[48.48,-123.3],[48.4,-123.36],[48.32,-123.65],[48.35,-124.05],[48.55,-124.45],[48.72,-124.85],[48.91,-125.15],[48.92,-125.55],[49.08,-125.85],[49.25,-126.05],[49.5,-126.4],[50.6,-126.8]]);
 land([[50.6,-126.1],[50.2,-125.35],[49.95,-124.85],[49.7,-124.4],[49.55,-123.95],[49.4,-123.55],[49.35,-123.28],[49.55,-123.23],[49.7,-123.15],[49.45,-123.18],[49.3,-123.15],[49.28,-123.25],[49.16,-123.2],[49.02,-123.15],[48.98,-122.8],[48.5,-122.5],[48.0,-122.3],[48.0,-121.5],[50.6,-121.5]]);
 land([[48.35,-124.75],[48.15,-124.5],[48.0,-124.4],[48.0,-122.6],[48.3,-122.7],[48.2,-123.1],[48.15,-123.5],[48.25,-124.0]]);
-add("text",{x:45,y:155,fill:"#65806b","font-size":10,transform:"rotate(24 45 155)"},"Vancouver Island");
-const points=new Map();let missing=0;
-if(currentUser&&rtReady)for(const r of routes){if(/flug/i.test(r.Mode||""))continue;const a=tripPoint(r.From),b=tripPoint(r.To);if(!a||!b){missing++;continue;}const ferry=/fähre/i.test(r.Mode||"");add("polyline",{points:schematicPath(r,a,b).map(p=>xy(p).join(",")).join(" "),fill:"none",stroke:ferry?"#254657":"#C8102E","stroke-width":2.2,"stroke-dasharray":ferry?"5 4":"none","stroke-linejoin":"round"});for(const p of [a,b])points.set(p.join(),p);}
+add("text",{x:85,y:85,fill:"#65806b","font-size":10,transform:"rotate(24 85 85)"},"Vancouver Island");
+const points=new Map();let missing=0;const unresolved=[];
+if(currentUser&&rtReady)for(const r of routes){if(/flug/i.test(r.Mode||""))continue;const a=tripPoint(r.From),b=tripPoint(r.To);if(!a||!b){missing++;unresolved.push((r.From||"?")+" → "+(r.To||"?"));continue;}const ferry=/fähre/i.test(r.Mode||"");add("polyline",{points:schematicPath(r,a,b).map(p=>xy(p).join(",")).join(" "),fill:"none",stroke:ferry?"#254657":"#C8102E","stroke-width":2.2,"stroke-dasharray":ferry?"5 4":"none","stroke-linejoin":"round"});for(const p of [a,b])points.set(p.join(),p);}
 for(const p of points.values()){const [x,y]=xy(p);add("circle",{cx:x,cy:y,r:3,fill:"#C8102E",stroke:"white"});}
-for(const [name,p,dx,dy] of [["Tofino",[49.104,-125.872],-2,-9],["Nanaimo",[49.135,-123.921],-50,18],["Victoria",[48.427,-123.408],-22,15],["Vancouver",[49.286,-123.128],-12,-12],["Whistler",[50.137,-122.952],-42,-8],["Squamish",[49.669,-123.161],-55,-7]]){const [x,y]=xy(p);add("text",{x:x+dx,y:y+dy,fill:"#254657","font-size":10,"font-weight":600,stroke:"#f5f8f6","stroke-width":2,"paint-order":"stroke"},name);}
+for(const [name,p,dx,dy] of [["Tofino",[49.104,-125.872],-2,-9],["Nanaimo",[49.135,-123.921],-27,15],["Victoria",[48.427,-123.408],-22,10],["Vancouver",[49.286,-123.128],-12,-12],["Whistler",[50.137,-122.952],-42,-8],["Squamish",[49.669,-123.161],-55,-7]]){const [x,y]=xy(p);add("text",{x:x+dx,y:y+dy,fill:"#254657","font-size":10,"font-weight":600,stroke:"#f5f8f6","stroke-width":2,"paint-order":"stroke"},name);}
 add("text",{x:10,y:15,fill:"#254657","font-size":10},"Offline · schematische Übersicht");
-add("rect",{x:0,y:222,width:360,height:23,fill:"#f1f6f7"});add("text",{x:10,y:231,fill:"#254657","font-size":9},"Rot: Landweg · gestrichelt: Fähre");add("text",{x:10,y:241,fill:"#254657","font-size":8},points.size?(missing?missing+" Etappen ohne Koordinaten · Küsten vereinfacht":"Küsten vereinfacht · keine Navigation"):"Reiseroute noch nicht verfügbar");box.append(svg);
+target=svg;add("rect",{x:0,y:222,width:360,height:23,fill:"#f1f6f7"});add("text",{x:10,y:231,fill:"#254657","font-size":9},"Rot: Landweg · gestrichelt: Fähre");add("text",{x:10,y:241,fill:"#254657","font-size":8},points.size?(missing?missing+" Etappen ohne Koordinaten · Küsten vereinfacht":"Küsten vereinfacht · keine Navigation"):"Reiseroute noch nicht verfügbar");box.append(svg);if(missing&&id==="tripMapOffline"){const details=document.createElement("details");const title=document.createElement("summary");title.textContent=missing+" Etappen ohne Koordinaten";details.append(title);for(const name of unresolved){const p=document.createElement("p");p.textContent=name;details.append(p);}box.append(details);}
 }
-function mapFallbacks(){for(const [id,map] of [["homeMap",homeMap],["tripMap",tripMap]]){const b=el(id);let fallback=el(id+"Offline");if(!fallback){fallback=document.createElement("div");fallback.id=id+"Offline";fallback.style.cssText="height:245px;border-radius:12px;overflow:hidden";b.after(fallback);}const offline=!navigator.onLine||!window.L;fallback.hidden=!offline;b.hidden=offline;if(offline)offlineRouteMap(fallback.id);}}
+function mapFallbacks(){for(const [id,map] of [["homeMap",homeMap],["tripMap",tripMap]]){const b=el(id);let fallback=el(id+"Offline");if(!fallback){fallback=document.createElement("div");fallback.id=id+"Offline";fallback.style.cssText=id==="homeMap"?"height:245px;border-radius:12px;overflow:hidden":"border-radius:12px;overflow:hidden";b.after(fallback);}const offline=!navigator.onLine||!window.L;fallback.hidden=!offline;b.hidden=offline;if(offline)offlineRouteMap(fallback.id);}}
 window.addEventListener("offline",mapFallbacks);
 window.addEventListener("online",()=>{mapFallbacks();openHomeMap();if(!el("tripMapPanel").hidden&&!tripMap){el("tripMapPanel").hidden=true;el("tripMapToggle").click();}if(homeMap)homeMap.invalidateSize();if(tripMap)tripMap.invalidateSize();});
 function refreshTripMap(){mapFallbacks();if(homeMap){homeLayer.clearLayers();if(currentUser&&rtReady){const coords=[], endpoints=[];for(const r of routes){if(/flug/i.test(r.Mode||""))continue;const a=tripPoint(r.From),b=tripPoint(r.To);if(!a||!b)continue;const path=schematicPath(r,a,b);coords.push(...path);endpoints.push(a,b);const ferry=/fähre/i.test(r.Mode||"");L.polyline(path,{color:ferry?"#254657":"#C8102E",weight:1.7,dashArray:ferry?"5 5":undefined}).addTo(homeLayer);}for(const xy of new Map(endpoints.map(x=>[x.join(),x])).values())L.circleMarker(xy,{radius:2.5,color:"#C8102E",fillOpacity:1}).addTo(homeLayer);if(coords.length&&!el("overview").hidden)homeMap.fitBounds(coords,{paddingTopLeft:[8,16],paddingBottomRight:[8,30]});}}if(!tripMap)return;tripLayer.clearLayers();if(!currentUser||!rtReady)return;const pts=new Map();let missing=0;for(const r of [...routes].sort((a,b)=>a.Date.localeCompare(b.Date))){if(/flug/i.test(r.Mode||""))continue;const a=tripPoint(r.From),b=tripPoint(r.To);if(!a||!b){missing++;continue;}for(const [name,xy] of [[r.From,a],[r.To,b]]){const k=xy.join();if(!pts.has(k))pts.set(k,{name,xy,rows:[]});pts.get(k).rows.push(r);}const ferry=/fähre/i.test(r.Mode||"");const path=schematicPath(r,a,b);L.polyline(path,{color:ferry?"#254657":"#C8102E",weight:3,dashArray:ferry?"7 7":undefined}).addTo(tripLayer);schematicArrow(path,tripLayer,ferry);}
