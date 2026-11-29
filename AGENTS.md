@@ -33,3 +33,6 @@ whistlerTiming ersetzt ausschließlich bekannte vorherige Programmpunkte durch o
 
 ### 1.20.86 – Mobile Highlight-Bearbeitung
 CSS der Tageseditor-Textareas auch auf hlForm anwenden. resizeHighlightText verwendet resizeDayText beim Öffnen neuer und bestehender Highlights; delegierte input/focusin-Ereignisse passen die Höhe beim Bearbeiten an. Speicherlogik, Import und Daten unverändert. Syntaxprüfung bestanden, tatsächlicher iPhone-Test offen. Bearbeiten befindet sich bereits unter Weitere Details der jeweiligen Highlight-Karte.
+
+### 1.20.87 – Canadian Classic
+Gewählte Header-Variante 1: einheitliches Kanada-Rot #C8102E, mittleres Ahornblatt ausgeblendet, zwei kleinere weiße Seitenblätter, Playfair Display für Titel mit Georgia-Fallback. Höhe, Untertitel, Zielstreifen, Küstenfoto, Countdown, Karte und Daten unverändert. Syntaxprüfung bestanden; visuelle iPhone-Prüfung offen. 1.20.86 mobile Highlight-Bearbeitung vom Nutzer bestätigt.
