@@ -36,3 +36,6 @@ CSS der Tageseditor-Textareas auch auf hlForm anwenden. resizeHighlightText verw
 
 ### 1.20.87 – Canadian Classic
 Gewählte Header-Variante 1: einheitliches Kanada-Rot #C8102E, mittleres Ahornblatt ausgeblendet, zwei kleinere weiße Seitenblätter, Playfair Display für Titel mit Georgia-Fallback. Höhe, Untertitel, Zielstreifen, Küstenfoto, Countdown, Karte und Daten unverändert. Syntaxprüfung bestanden; visuelle iPhone-Prüfung offen. 1.20.86 mobile Highlight-Bearbeitung vom Nutzer bestätigt.
+
+### 1.20.88 – Einheitliche Startseiten-Typografie
+Nach iPhone-Sichtung von 1.20.87 Titel auf Inter mit Arial-Fallback umgestellt. Farbe, Seitenblätter, Größen und übrige Gestaltung unverändert. Nur CSS und Versionsnummer geändert; Syntaxprüfung bestanden, visuelle Prüfung offen.
