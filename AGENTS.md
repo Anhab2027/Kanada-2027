@@ -114,3 +114,6 @@ Nutzer bestätigt 1.20.110 online, abschließenden Offline-Test und privaten JSO
 
 ### 2.0.0 – Reguläre Reise-App
 Nutzer genehmigt Entfernung des Testbanners und Versionsanzeige 2.0.0. Aktive Adresse main/test und sämtliche test-* Firestore-Dokumentnamen, Backupformate, Offline-Schlüssel und SW unverändert. Nur Banner und Footer geändert; exakter Rückersetzungsvergleich bestanden. Code-Commit feda4c3699b40804632795426562b995bbf60542. Deployment und iPhone-Test offen. Frühere Sicherungsbranches unverändert lassen. Für größere künftige Änderungen separate Testumgebung mit isolierten Daten vorsehen.
+
+### 2.0.1 – Header-Abstand
+2.0.0 ohne Testbanner per iPhone-Screenshot bestätigt. WEST COAST im oberen iOS-Übergangsbereich unscharf. Letzte panorama-header-Paddingregel von 10 auf 30 CSS-Pixel plus safe-area-inset-top erhöht; Footer 2.0.1. Exakter Rückersetzungsvergleich und erneuter GitHub-Abruf bestanden. Keine JS-, SW- oder Datenänderung. Code 4e2279d4d476e608aca2893ce27ec44232c2c04c. Visuelle Prüfung und Deployment offen.
