@@ -60,3 +60,6 @@ Nutzer bestätigt Offline-Datenvorbereitung, Lesezugriff und Neustart im Flugmod
 
 ### 1.20.94 – Offline-Kartenlayout
 1.20.93 per Screenshot bestätigt. Kartenfläche mit eigenem SVG-Viewport begrenzt, Legende getrennt, Insel- und Ortsbeschriftungen verschoben. Auf detaillierter Offline-Routenseite aufklappbare Liste nicht zugeordneter Etappen aus lokalen Daten. Küstengeometrie unverändert und weiterhin schematisch; Koordinatenklärung offen. Syntax geprüft, iPhone-Test offen. Keine Datenänderung.
+
+### 1.20.95 – Kanada-Kartenumfang und Flughafen
+1.20.94 beide Offline-Karten per Screenshot bestätigt. Vollständigen Namen Vancouver International Airport dem vorhandenen YVR-Punkt zuordnen. canadaMapStage filtert Flüge und Troisdorf/Frankfurt nur in Karten und Kartenmarkierungen, nicht in Etappenliste. Offline-Flugzeugsymbol, abgerundetes SVG und Victoria-Beschriftung angepasst. Fehlermeldung bleibt für tatsächlich unbekannte Etappen erhalten. Syntax und isolierter Alias-/Filtertest bestanden; iPhone und Deployment offen. Keine Datenänderung.
