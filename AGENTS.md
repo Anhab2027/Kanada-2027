@@ -105,3 +105,6 @@ Nutzer bestätigt 1.20.106 und wünscht Entfernung des Umschalters. Button und z
 
 ### 1.20.109 – Weitere Campingplatz-Doppelungen
 1.20.108 anhand Goldstream und Surf Grove vom Nutzer bestätigt. Unterkunftsdetails zeigen Room bei Campingplätzen nicht erneut; Hotelzimmer unverändert. campExtraAmenities blendet alleinstehenden Full Hookup aus, wenn Strom, Wasser und Abwasser separat aufgeführt sind. Sonstige Angaben und gespeicherte Daten unverändert. Keine SW-Änderung. Ersetzungsstellen geprüft; Syntax-, DOM-, Deployment- und iPhone-Test offen. Code-Commit 9cb2a898936195036b444542801e1dbcc1852550.
+
+### 1.20.110 – Zentrale Importverwaltung
+Handbuch 1.20.98 und AGENTS.md gelesen. Nutzer bestätigt Surf Grove 1.20.109. Bestehende Importbuttons und Vorschaupanels für Unterkünfte, Buchungen, Reiseetappen und vorbereitete Buchungen unverändert nach Mehr / Sicherung und Import verschoben; Tagesplanung, Highlights und Patch bereits dort im Verwaltungsbereich. Datensicherung bleibt separate benachbarte Karte. IDs unverändert, zentrale Position verifiziert. Keine Änderung an JS, Daten, SW oder Importformaten. DOM-/iPhone-/Deployment-Test offen. Code 1aca5ae22677a5f3b29d3da616365cef19f1dd85.
