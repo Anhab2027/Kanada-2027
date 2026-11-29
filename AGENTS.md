@@ -18,3 +18,6 @@ Nach jeder Änderung prüfen, ob diese Datei oder das ausführliche Projekt-Hand
 
 ### 1.20.81 – Highlight-Zuordnung
 Vancouver Aquarium und Ucluelet Aquarium anhand eindeutiger Namen unterscheiden, nicht anhand des allgemeinen Begriffs Aquarium. Vancouver-Alternativen am 07.08. dürfen Ucluelet Aquarium weder in der Aktivitätskarte noch in der ergänzenden Highlightliste anzeigen. Bestehende Highlight-Daten nicht pauschal überschreiben. Importformate unverändert. iPhone-Test und Prüfung möglicherweise durch ältere Migrationen veränderter Datumsfelder noch offen. Dokumentationspflege vor Abschluss jeder relevanten Änderung durchführen, nicht nur ankündigen.
+
+### 1.20.82 – Mobile Tagesbearbeitung
+Textareas im Tageseditor erlauben vertikales Touch-Scrollen und wachsen mit dem Inhalt. Dynamische Aktivitätsfelder werden beim Öffnen, Fokussieren und Tippen über resizeDayText/resizeVisibleDayText angepasst. Leseansicht, Speicherlogik und Importformate unverändert. iPhone-Tastatur und Scrollverhalten praktisch noch zu prüfen.
