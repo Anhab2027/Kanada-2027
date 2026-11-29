@@ -57,3 +57,6 @@ Nutzer bestätigt Offline-Datenvorbereitung, Lesezugriff und Neustart im Flugmod
 
 ### 1.20.93 – Offline-Kartengestaltung
 1.20.92 Startseiten-Fallback im Flugmodus per Screenshot bestätigt. 1.20.93 ergänzt handgezeichnete, stark generalisierte Küstenpolygone, Land-/Wasserfarben, lesbarere Beschriftungen und dauerhafte Legende. Keine externen Geodaten, keine Navigationskarte. Drei nicht zugeordnete Etappen bleiben offen, da Live-Routen nicht über GitHub einsehbar sind; keine Koordinaten raten. Syntax geprüft, visuelle iPhone-Prüfung offen. Keine Datenänderung.
+
+### 1.20.94 – Offline-Kartenlayout
+1.20.93 per Screenshot bestätigt. Kartenfläche mit eigenem SVG-Viewport begrenzt, Legende getrennt, Insel- und Ortsbeschriftungen verschoben. Auf detaillierter Offline-Routenseite aufklappbare Liste nicht zugeordneter Etappen aus lokalen Daten. Küstengeometrie unverändert und weiterhin schematisch; Koordinatenklärung offen. Syntax geprüft, iPhone-Test offen. Keine Datenänderung.
