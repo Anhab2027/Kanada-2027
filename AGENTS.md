@@ -42,3 +42,6 @@ Nach iPhone-Sichtung von 1.20.87 Titel auf Inter mit Arial-Fallback umgestellt. 
 
 ### 1.20.89 – App-Navigationsverlauf
 Untere Leiste Zurück / Start / Mehr / Vor. appTrail und appCursor halten bis zu 60 Seitenbesuche im Arbeitsspeicher, verwerfen Vorwärtsverlauf bei neuem Seitenwechsel und werden bei Auth-Wechsel zurückgesetzt. Scrollposition und Tagesdatum bei Verlassen erfassen, beim Pfeilwechsel bei Bedarf loadDay aufrufen. Pfeile bei sichtbarem Bearbeitungsformular oder Tagesbearbeitung blockieren; bestehende andere Navigation unverändert. Kein Browser-Verlauf, keine Datenmigration. Syntaxprüfung bestanden; DOM-, Offline- und iPhone-Test offen. 1.20.88 Darstellung vom Nutzer bestätigt.
+
+### 1.20.90 – Kontextabhängige Tagespfeile (Test)
+appDayArrows=true aktiviert chronologische Tageswechsel über die vorhandenen unteren Pfeile in days; außerhalb und an Reisegrenzen bisheriger Seitenverlauf. UTC-Datumsrechnung 17.07.–09.08.2027, bestehendes loadDay und Bearbeitungsschutz. Rücknahme durch appDayArrows=false in neuer Version oder gezielte Rücknahme des Commits b62c777cc8ae17d9c1476b88131690836ece2398; keine Datenmigration. Syntax und Datumsgrenztests bestanden, iPhone/DOM/Offline offen.
