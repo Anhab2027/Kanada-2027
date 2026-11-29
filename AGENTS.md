@@ -102,3 +102,6 @@ Nutzer bestätigt 1.20.106 und wünscht Entfernung des Umschalters. Button und z
 
 ### 1.20.108 – Campingplatz-Ausstattung ohne Doppelanzeige
 1.20.107 online auf iPhone bestätigt. campAmenityParts und campSupplyPart teilen Ausstattung in Versorgung und weitere Merkmale. Nur Unterkunftsübersicht nutzt supplyOnly; Tagesplanung behält bisherige vollständige Kurzübersicht. Leerer Detailabschnitt entfällt. Keine Datenmigration, keine SW-Änderung. Synthetische Klassifizierung geprüft; vollständige Syntax-, DOM-, Deployment- und iPhone-Prüfung offen. Ungewöhnliche Freitextformulierungen können abweichend eingeordnet werden. Code-Commit 023ae864b15cfe31592cc4d4d6c344e2c668fa88.
+
+### 1.20.109 – Weitere Campingplatz-Doppelungen
+1.20.108 anhand Goldstream und Surf Grove vom Nutzer bestätigt. Unterkunftsdetails zeigen Room bei Campingplätzen nicht erneut; Hotelzimmer unverändert. campExtraAmenities blendet alleinstehenden Full Hookup aus, wenn Strom, Wasser und Abwasser separat aufgeführt sind. Sonstige Angaben und gespeicherte Daten unverändert. Keine SW-Änderung. Ersetzungsstellen geprüft; Syntax-, DOM-, Deployment- und iPhone-Test offen. Code-Commit 9cb2a898936195036b444542801e1dbcc1852550.
