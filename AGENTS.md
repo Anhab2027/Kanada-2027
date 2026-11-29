@@ -66,3 +66,6 @@ Nutzer bestätigt Offline-Datenvorbereitung, Lesezugriff und Neustart im Flugmod
 
 ### 1.20.96 – Dauerhafte stilisierte Startkarte
 Startseite zeigt unabhängig von Netz und Leaflet die lokale SVG-Routenübersicht mit Titel West Coast Roadtrip. Detailseite weiterhin interaktiv online, SVG offline oder solange Leaflet nicht bereit ist. Keine externe Kartenanfrage allein für Startseite. Küstenpolygone vorerst unverändert, weiterhin schematisch. 1.20.95 Startkarte ohne fehlende Etappen per Screenshot bestätigt. Syntax geprüft; Veröffentlichung, Online-/Offline-Wechsel und iPhone-Test offen. Keine Datenänderung.
+
+### 1.20.97 – Private Detailplanung
+Patch v1 erlaubt zusätzlich test-highlights ausschließlich für bestehende IDs und String-Felder Note, Parking, Description (max. 10000 Zeichen neuer Wert), keine additions. Bestehender transaktionaler Altwertvergleich bleibt unverändert. Private Reiseinhalte ausschließlich per lokaler Patchdatei, nicht im Repository. Syntax geprüft; Import und iPhone-Test offen. Offline-Lesezugriff und Tagesbearbeitung vom Nutzer bestätigt; weitere Offline-Bearbeitung nicht erforderlich, Cloud-Sync nicht unabhängig bestätigt.
