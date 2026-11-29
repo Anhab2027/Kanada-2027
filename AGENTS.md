@@ -30,3 +30,6 @@ Gewähltes Programm direkt im Hauptablauf anzeigen; abgewählte Optionen in High
 
 ### 1.20.85 – Whistler Zeitplan und Bergwetter
 whistlerTiming ersetzt ausschließlich bekannte vorherige Programmpunkte durch optimierte Zeiten (PEAK 2 PEAK 09:30), ergänzt Rückweg und einen aufklappbaren Abschnitt Bergwetter, Kleidung und Ausrüstung. Temperaturen ausdrücklich unverifizierte Planungsschätzungen für freundliches Sommerwetter, keine Klimanormalwerte oder Prognose. Bestehende eigene Texte erhalten; keine automatische Firestore-Migration. Syntax und isolierter Wiederholbarkeitstest bestanden; iPhone-Test offen. 1.20.84 Anzeige per Nutzer-Screenshot bestätigt. Highlight-Zeitangaben können noch vom neuen Tagesablauf abweichen; keine Live-Datenänderung.
+
+### 1.20.86 – Mobile Highlight-Bearbeitung
+CSS der Tageseditor-Textareas auch auf hlForm anwenden. resizeHighlightText verwendet resizeDayText beim Öffnen neuer und bestehender Highlights; delegierte input/focusin-Ereignisse passen die Höhe beim Bearbeiten an. Speicherlogik, Import und Daten unverändert. Syntaxprüfung bestanden, tatsächlicher iPhone-Test offen. Bearbeiten befindet sich bereits unter Weitere Details der jeweiligen Highlight-Karte.
