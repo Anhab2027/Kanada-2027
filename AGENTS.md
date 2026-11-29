@@ -111,3 +111,6 @@ Handbuch 1.20.98 und AGENTS.md gelesen. Nutzer bestätigt Surf Grove 1.20.109. B
 
 ## Finaler Meilenstein 2.0.0 – 29.11.2026
 Nutzer bestätigt 1.20.110 online, abschließenden Offline-Test und privaten JSON-Export. Vollständiger Snapshot auf stable-2.0.0-final, Commit 461782ab2580ca53a23999be557022d89b844cfe; Vergleich mit main zum Sicherungszeitpunkt identisch, HTML-SHA 53547d21966ef7b32ba3c75dad576d23c729e0db. Frühere Sicherung stable-2.0.0 bleibt erhalten. Aktive App weiterhin main/test mit Anzeige 1.20.110. Kein separater GitHub Release (Connector unterstützt Erstellung nicht), keine neue Veröffentlichung, keine Firebase-Änderung. Private Sicherung nicht unabhängig geprüft. Kein vollständiger automatisierter End-to-End-Test. Entwicklerhandbuch 2.0.0 separat privat bereitstellen.
+
+### 2.0.0 – Reguläre Reise-App
+Nutzer genehmigt Entfernung des Testbanners und Versionsanzeige 2.0.0. Aktive Adresse main/test und sämtliche test-* Firestore-Dokumentnamen, Backupformate, Offline-Schlüssel und SW unverändert. Nur Banner und Footer geändert; exakter Rückersetzungsvergleich bestanden. Code-Commit feda4c3699b40804632795426562b995bbf60542. Deployment und iPhone-Test offen. Frühere Sicherungsbranches unverändert lassen. Für größere künftige Änderungen separate Testumgebung mit isolierten Daten vorsehen.
