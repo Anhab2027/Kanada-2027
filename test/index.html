@@ -419,7 +419,8 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 
 #overview .home-route-card{padding:12px 9px 8px}#overview .home-route-card h2,#overview .home-route-card button{margin-left:5px}#overview .home-route-card button.link{margin-bottom:0;padding-bottom:4px}#overview .home-route-card h2{margin-bottom:10px}
 .highlight-jump{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:#f0f6f9;color:#254657;border:1px solid #a8c3d2;border-radius:10px;padding:10px;margin:8px 0;font-size:inherit}.hl-item{scroll-margin-top:16px}</style>
-<style>#tripMap{height:360px;max-height:55vh;border-radius:12px;z-index:0}.trip-pin{background:#C8102E;color:white;border:2px solid white;border-radius:50%;text-align:center;line-height:18px;font-size:11px;font-weight:700}#tripMapPanel{margin:12px 0}#tripMap .leaflet-control a{margin:0}</style><style>#tripMapPanel.trip-expanded{position:fixed;inset:0;z-index:10000;background:#F1F7FA;margin:0;padding:12px;overflow:auto}#tripMapPanel.trip-expanded #tripMap{height:75vh;max-height:none} .trip-pin.trip-transfer{background:#254657}#tripMap .leaflet-popup-content p{margin:6px 0;font-size:13px}#tripMap .leaflet-popup-content button{font-size:13px;padding:8px;min-height:44px;margin:4px 0;width:100%}#tripMap .leaflet-popup-content strong{color:#254657}</style><style>.trip-legs{border-top:1px solid #BDD3E2;margin-top:8px;padding-top:5px}#tripMap .leaflet-popup-content button{background:#E2EDF4;color:#254657;border:1px solid #BDD3E2}#tripMap .leaflet-popup-content{max-width:230px}</style><style>.backup-card>button{display:block;width:100%;margin:10px 0;text-align:center}.backup-card details{margin-top:16px}.backup-card details button{margin:8px 0}#offlineState{font-size:13px;text-align:center;margin:16px 0}</style><style>.cl-item{padding:10px 12px!important;margin:6px 0!important}.cl-compact-top{display:flex;align-items:center;gap:8px}.cl-compact-top .cl-task{flex:1;min-width:0;margin:0!important}.cl-expand-task{flex:0 0 42px!important;width:42px!important;min-height:44px;background:transparent!important;color:#254657!important;border:0!important;padding:4px!important;font-size:20px!important}.cl-compact-detail{padding-top:8px}.cl-compact-detail[hidden]{display:none!important}.cl-compact-detail p{margin:4px 0 10px}</style></head>
+<style>#tripMap{height:360px;max-height:55vh;border-radius:12px;z-index:0}.trip-pin{background:#C8102E;color:white;border:2px solid white;border-radius:50%;text-align:center;line-height:18px;font-size:11px;font-weight:700}#tripMapPanel{margin:12px 0}#tripMap .leaflet-control a{margin:0}</style><style>#tripMapPanel.trip-expanded{position:fixed;inset:0;z-index:10000;background:#F1F7FA;margin:0;padding:12px;overflow:auto}#tripMapPanel.trip-expanded #tripMap{height:75vh;max-height:none} .trip-pin.trip-transfer{background:#254657}#tripMap .leaflet-popup-content p{margin:6px 0;font-size:13px}#tripMap .leaflet-popup-content button{font-size:13px;padding:8px;min-height:44px;margin:4px 0;width:100%}#tripMap .leaflet-popup-content strong{color:#254657}</style><style>.trip-legs{border-top:1px solid #BDD3E2;margin-top:8px;padding-top:5px}#tripMap .leaflet-popup-content button{background:#E2EDF4;color:#254657;border:1px solid #BDD3E2}#tripMap .leaflet-popup-content{max-width:230px}</style><style>.backup-card>button{display:block;width:100%;margin:10px 0;text-align:center}.backup-card details{margin-top:16px}.backup-card details button{margin:8px 0}#offlineState{font-size:13px;text-align:center;margin:16px 0}</style><style>.cl-item{padding:10px 12px!important;margin:6px 0!important}.cl-compact-top{display:flex;align-items:center;gap:8px}.cl-compact-top .cl-task{flex:1;min-width:0;margin:0!important}.cl-expand-task{flex:0 0 42px!important;width:42px!important;min-height:44px;background:transparent!important;color:#254657!important;border:0!important;padding:4px!important;font-size:20px!important}.cl-compact-detail{padding-top:8px}.cl-compact-detail[hidden]{display:none!important}.cl-compact-detail p{margin:4px 0 10px}nav #appBack,nav #appForward{color:#254657}nav #appBack:disabled,nav #appForward:disabled{opacity:.35;cursor:default}nav button{min-width:44px}
+</style></head>
 <body><div style="background:#854d0e;color:white;text-align:center;padding:10px;font:600 14px system-ui">TESTVERSION – separate Testdaten</div>
 
 <header class="panorama-header">
@@ -463,12 +464,14 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <div id="app" hidden>
 
 <nav>
+<button type="button" id="appBack" disabled aria-label="Zurück"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Zurück</button>
 <button data-page="overview"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v11h-7v-7h-4v7H3z"/></svg>Start</button>
 
 
 
 
 <button data-page="more"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Mehr</button>
+<button type="button" id="appForward" disabled aria-label="Vor"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>Vor</button>
 </nav>
 
 <section id="overview" class="page">
@@ -646,7 +649,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 
 </div>
 
-<footer>Kanada 2027 · Version 1.20.88 · Testversion</footer>
+<footer>Kanada 2027 · Version 1.20.89 · Testversion</footer>
 
 </main>
 
@@ -1137,7 +1140,14 @@ function wxSuggest(){const date=el("dayDate").value;el("wxDate").textContent="Re
 function wxCode(c){return c===0?"☀️ Sonnig":c<=2?"🌤️ Teilweise bewölkt":c===3?"☁️ Bewölkt":c<=48?"🌫️ Nebel":c<=57?"🌦️ Nieselregen":c<=67?"🌧️ Regen":c<=77?"❄️ Schnee":c<=82?"🌧️ Schauer":c<=86?"❄️ Schneeschauer":"⛈️ Gewitter";}
 async function wxLoad(){const place=el("wxPlace").value.trim();if(!place)return;const epoch=++wxEpoch;wxController?.abort();wxController=new AbortController();const signal=wxController.signal;const box=el("wxResults");box.replaceChildren();el("wxStatus").textContent="Wetter wird geladen …";try{let match=wxMatch(place);if(!match){const g=await fetch("https://geocoding-api.open-meteo.com/v1/search?count=10&language=de&format=json&name="+encodeURIComponent(place),{signal});if(!g.ok)throw Error("Ortssuche fehlgeschlagen");const a=(await g.json()).results||[];const r=a.find(x=>x.country_code==="CA"&&x.admin1==="British Columbia")||a.find(x=>x.country_code==="CA")||a[0];if(!r)throw Error("Ort nicht gefunden");match=[[r.name,r.admin1,r.country].filter(Boolean).join(", "),r.latitude,r.longitude];}const q=new URLSearchParams({latitude:match[1],longitude:match[2],timezone:"auto",forecast_days:"7",current:"temperature_2m,weather_code,wind_speed_10m",daily:"weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max"});const res=await fetch("https://api.open-meteo.com/v1/forecast?"+q,{signal});if(!res.ok)throw Error("Wetterdienst nicht erreichbar");const w=await res.json();if(epoch!==wxEpoch)return;const d=w.daily,c=w.current;const date=el("dayDate").value;el("wxStatus").textContent=match[0]+" · "+(d.time.includes(date)?"Vorhersage für Reisetag verfügbar":"Für den gewählten Reisetag noch keine Vorhersage verfügbar. Angezeigt wird das aktuelle Wetter.");const card=(title,lines,cls="")=>{const div=document.createElement("div");div.className="wx-card "+cls;const h=document.createElement("h3");h.textContent=title;div.append(h);for(const line of lines){const p=document.createElement("p");p.textContent=line;if(/°C/.test(line))p.className="wx-temperature";div.append(p);}box.append(div);};const fmt=(n,u)=>Number.isFinite(n)?Math.round(n)+" "+u:"–";card("Aktuell",[wxCode(c.weather_code)+" · "+fmt(c.temperature_2m,"°C"),"Wind: "+fmt(c.wind_speed_10m,"km/h"),"Stand: "+c.time.replace("T"," ")+" Ortszeit"]);for(let i=0;i<d.time.length;i++)card(d.time[i].split("-").reverse().join(".")+(d.time[i]===date?" · Reisetag":""),[wxCode(d.weather_code[i]),fmt(d.temperature_2m_min[i],"°C")+" / "+fmt(d.temperature_2m_max[i],"°C"),"Regenwahrscheinlichkeit: "+fmt(d.precipitation_probability_max[i],"%"),"Max. Wind: "+fmt(d.wind_speed_10m_max[i],"km/h")],d.time[i]===date?"wx-trip":"");}catch(e){if(epoch===wxEpoch&&e.name!=="AbortError")el("wxStatus").textContent="Wetter konnte nicht geladen werden: "+e.message;}}
 el("wxLoad").onclick=wxLoad;el("wxAuto").onclick=wxSuggest;
-function showPage(page) {
+let appTrail=[],appCursor=-1,appNavBusy=false;
+function appNavButtons(){el("appBack").disabled=appNavBusy||appCursor<=0;el("appForward").disabled=appNavBusy||appCursor>=appTrail.length-1;}
+function appCapture(){const entry=appTrail[appCursor];if(!entry)return;entry.scroll=window.scrollY;if(entry.page==="days")entry.date=el("dayDate").value;}
+function appRecord(page){appCapture();if(appTrail[appCursor]?.page===page)return;appTrail.splice(appCursor+1);appTrail.push({page,scroll:0,date:page==="days"?el("dayDate").value:""});if(appTrail.length>60)appTrail.shift();appCursor=appTrail.length-1;appNavButtons();}
+async function appMove(delta){if(appNavBusy)return;const next=appCursor+delta;if(next<0||next>=appTrail.length)return;const active=document.querySelector(".page:not([hidden])");if(active?.querySelector("form:not([hidden]),#dayEditor:not([hidden])")||dayBusy||dayEditing){alert("Bitte die Bearbeitung zuerst speichern oder abbrechen.");return;}appCapture();appCursor=next;const entry=appTrail[next];appNavBusy=true;appNavButtons();try{showPage(entry.page,true);if(entry.page==="days"&&entry.date&&el("dayDate").value!==entry.date){el("dayDate").value=entry.date;await loadDay();}requestAnimationFrame(()=>requestAnimationFrame(()=>{if(appTrail[appCursor]===entry)window.scrollTo(0,entry.scroll);}));}finally{appNavBusy=false;appNavButtons();}}
+el("appBack").onclick=()=>appMove(-1);el("appForward").onclick=()=>appMove(1);
+function showPage(page,fromTrail=false) {
+if(!fromTrail)appRecord(page);
 if(page==="weather")wxSuggest();
 document.querySelectorAll(".page").forEach(section => {
 section.hidden = section.id !== page;
@@ -1149,7 +1159,7 @@ window.scrollTo(0,0);
 if(page==="overview")openHomeMap();if(page==="route"){if(el("tripMapPanel").hidden)el("tripMapToggle").click();else if(tripMap){tripMap.invalidateSize();refreshTripMap();}}
 }
 
-document.querySelectorAll("nav button").forEach(button => {
+document.querySelectorAll("nav button[data-page]").forEach(button => {
 button.addEventListener("click", () => showPage(button.dataset.page));
 });
 
@@ -1187,7 +1197,7 @@ el("loginButton").disabled = false;
 
 onAuthStateChanged(auth, async user => {
 
-currentUser = user;updateDayRetry();
+appTrail=[];appCursor=-1;appNavButtons();currentUser = user;updateDayRetry();
 noteConflictBase=null;el("noteConflict").hidden=true;el("noteRemote").value="";
 updateOfflineStatus();scheduleOffline();
 diReset();
