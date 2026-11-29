@@ -63,3 +63,6 @@ Nutzer bestätigt Offline-Datenvorbereitung, Lesezugriff und Neustart im Flugmod
 
 ### 1.20.95 – Kanada-Kartenumfang und Flughafen
 1.20.94 beide Offline-Karten per Screenshot bestätigt. Vollständigen Namen Vancouver International Airport dem vorhandenen YVR-Punkt zuordnen. canadaMapStage filtert Flüge und Troisdorf/Frankfurt nur in Karten und Kartenmarkierungen, nicht in Etappenliste. Offline-Flugzeugsymbol, abgerundetes SVG und Victoria-Beschriftung angepasst. Fehlermeldung bleibt für tatsächlich unbekannte Etappen erhalten. Syntax und isolierter Alias-/Filtertest bestanden; iPhone und Deployment offen. Keine Datenänderung.
+
+### 1.20.96 – Dauerhafte stilisierte Startkarte
+Startseite zeigt unabhängig von Netz und Leaflet die lokale SVG-Routenübersicht mit Titel West Coast Roadtrip. Detailseite weiterhin interaktiv online, SVG offline oder solange Leaflet nicht bereit ist. Keine externe Kartenanfrage allein für Startseite. Küstenpolygone vorerst unverändert, weiterhin schematisch. 1.20.95 Startkarte ohne fehlende Etappen per Screenshot bestätigt. Syntax geprüft; Veröffentlichung, Online-/Offline-Wechsel und iPhone-Test offen. Keine Datenänderung.
