@@ -96,3 +96,6 @@ Sechs Kachel-*.jpg im Hauptverzeichnis verifiziert. Nur Startkacheln nutzen neue
 
 ### 1.20.106 – Helle Fotokachelrahmen
 1.20.105 online per Screenshot und offline nach erneuter Online-Aktualisierung vom Nutzer bestätigt. Nur geladene Fotokacheln erhalten 4px Rahmen #F1F7FA und border-box; klassische Kacheln, Bilder, Navigation, Daten und SW unverändert. Syntax geprüft; visueller iPhone-Test und Deployment offen. Rücknahme durch Entfernen der Rahmenregel möglich.
+
+### 1.20.107 – Festes Startseitendesign
+Nutzer bestätigt 1.20.106 und wünscht Entfernung des Umschalters. Button und zugehörige lokale Einstellungslogik entfernt; photo-tiles dauerhaft aktiv, alte lokale Einstellung wird ignoriert. Klassische Kacheln bleiben als Ladefehler-Fallback erhalten. Keine Änderung an Bildern, Daten, Navigation oder SW. Syntax und Entfernung aller Umschalterreferenzen geprüft; Deployment und iPhone-Test offen.
