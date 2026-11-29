@@ -39,3 +39,6 @@ Gewählte Header-Variante 1: einheitliches Kanada-Rot #C8102E, mittleres Ahornbl
 
 ### 1.20.88 – Einheitliche Startseiten-Typografie
 Nach iPhone-Sichtung von 1.20.87 Titel auf Inter mit Arial-Fallback umgestellt. Farbe, Seitenblätter, Größen und übrige Gestaltung unverändert. Nur CSS und Versionsnummer geändert; Syntaxprüfung bestanden, visuelle Prüfung offen.
+
+### 1.20.89 – App-Navigationsverlauf
+Untere Leiste Zurück / Start / Mehr / Vor. appTrail und appCursor halten bis zu 60 Seitenbesuche im Arbeitsspeicher, verwerfen Vorwärtsverlauf bei neuem Seitenwechsel und werden bei Auth-Wechsel zurückgesetzt. Scrollposition und Tagesdatum bei Verlassen erfassen, beim Pfeilwechsel bei Bedarf loadDay aufrufen. Pfeile bei sichtbarem Bearbeitungsformular oder Tagesbearbeitung blockieren; bestehende andere Navigation unverändert. Kein Browser-Verlauf, keine Datenmigration. Syntaxprüfung bestanden; DOM-, Offline- und iPhone-Test offen. 1.20.88 Darstellung vom Nutzer bestätigt.
