@@ -54,3 +54,6 @@ Nutzer bestätigt Test von 1.20.91 und privaten Datenexport. Vollständiger Repo
 
 ### 1.20.92 – Offline-Routenübersicht
 Nutzer bestätigt Offline-Datenvorbereitung, Lesezugriff und Neustart im Flugmodus; externe Karte fehlte. Inline-SVG als schematische Übersicht aus lokalen routes, tripPoint und schematicPath auf Start und Routenseite; keine externen Kartenkacheln, keine Straßenkarte. Online-/Offline-Ereignisse schalten Darstellung um; Leaflet bleibt online erhalten. Keine Datenmigration. JS-Syntax geprüft; Darstellung, Wiederverbindung und Offline-Bearbeitung/Synchronisierung auf iPhone noch offen.
+
+### 1.20.93 – Offline-Kartengestaltung
+1.20.92 Startseiten-Fallback im Flugmodus per Screenshot bestätigt. 1.20.93 ergänzt handgezeichnete, stark generalisierte Küstenpolygone, Land-/Wasserfarben, lesbarere Beschriftungen und dauerhafte Legende. Keine externen Geodaten, keine Navigationskarte. Drei nicht zugeordnete Etappen bleiben offen, da Live-Routen nicht über GitHub einsehbar sind; keine Koordinaten raten. Syntax geprüft, visuelle iPhone-Prüfung offen. Keine Datenänderung.
