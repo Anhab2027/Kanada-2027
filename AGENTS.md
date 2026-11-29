@@ -51,3 +51,6 @@ Ersetzt chronologische untere Tagespfeile aus 1.20.90. appRecord unterscheidet S
 
 ## Meilenstein 2.0.0 – 29.11.2026
 Nutzer bestätigt Test von 1.20.91 und privaten Datenexport. Vollständiger Repository-Snapshot auf Branch stable-2.0.0, Ausgangscommit 6f04597fc5a6c53424f27b0e06fe9accefa0db45; test/index.html SHA 55e827e6fc3d7b0383f3a46183170619b2db6be8 verifiziert. Meilensteinname ist keine Änderung der angezeigten App-Version. Aktive App bleibt main/test, keine zweite Veröffentlichung und keine Änderung der Firestore-Dokumente. Alte Releases 1.0 und 1.1 vorhanden; Connector erlaubt keine Release-Löschung oder -Erstellung. Root-index und alle Testassets erhalten, keine Dateien gelöscht. Historie erhalten. Offline und vollständiger End-to-End-Test weiterhin offen.
+
+### 1.20.92 – Offline-Routenübersicht
+Nutzer bestätigt Offline-Datenvorbereitung, Lesezugriff und Neustart im Flugmodus; externe Karte fehlte. Inline-SVG als schematische Übersicht aus lokalen routes, tripPoint und schematicPath auf Start und Routenseite; keine externen Kartenkacheln, keine Straßenkarte. Online-/Offline-Ereignisse schalten Darstellung um; Leaflet bleibt online erhalten. Keine Datenmigration. JS-Syntax geprüft; Darstellung, Wiederverbindung und Offline-Bearbeitung/Synchronisierung auf iPhone noch offen.
