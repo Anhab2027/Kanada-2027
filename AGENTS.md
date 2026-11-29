@@ -45,3 +45,6 @@ Untere Leiste Zurück / Start / Mehr / Vor. appTrail und appCursor halten bis zu
 
 ### 1.20.90 – Kontextabhängige Tagespfeile (Test)
 appDayArrows=true aktiviert chronologische Tageswechsel über die vorhandenen unteren Pfeile in days; außerhalb und an Reisegrenzen bisheriger Seitenverlauf. UTC-Datumsrechnung 17.07.–09.08.2027, bestehendes loadDay und Bearbeitungsschutz. Rücknahme durch appDayArrows=false in neuer Version oder gezielte Rücknahme des Commits b62c777cc8ae17d9c1476b88131690836ece2398; keine Datenmigration. Syntax und Datumsgrenztests bestanden, iPhone/DOM/Offline offen.
+
+### 1.20.91 – Browserartiger Verlauf inklusive Reisetagen
+Ersetzt chronologische untere Tagespfeile aus 1.20.90. appRecord unterscheidet Seite und Datum, loadDay erfasst Datumswechsel in sichtbarer Tagesplanung; Wiederherstellung über appMove ohne neuen Verlaufseintrag. appCapture verändert gespeichertes Datum nicht. Neue Navigation nach Zurück verwirft Vorwärtszweig. Obere Tagespfeile unverändert. Syntax und synthetischer Verlauf-/Verzweigungstest bestanden. Keine Datenmigration. Rücknahme über Commit 5912dcfe251a80be16073c2f81922c1c569cf63b möglich. Einzelne aufgeklappte Details werden nicht separat historisiert; iPhone, Scrollposition und Offline noch praktisch prüfen.
