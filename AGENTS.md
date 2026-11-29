@@ -93,3 +93,6 @@ Genau sechs vorhandene Startkacheln in unveränderter Reihenfolge und mit unver�
 
 ### 1.20.105 – Separate Startkachelbilder
 Sechs Kachel-*.jpg im Hauptverzeichnis verifiziert. Nur Startkacheln nutzen neue Ausschnitte ohne eingebettete Beschriftung; bestehende SVG-Symbole und Texttitel weiß auf dunkelblauem 32px-Fußstreifen, Untertitel visuell verborgen. Klassische Kacheln, lokaler Umschalter, Reihenfolge, Ziele und Ladefehler-Fallback unverändert. Titelbilder der Unterseiten unverändert. SW-Bannerliste um sechs Dateien ergänzt. Keine Datenänderung. JS-Syntax und Reihenfolge geprüft; iPhone-Layout, Offline und Deployment offen. Rücknahme über klassischen Umschalter oder gezielten Code-Revert.
+
+### 1.20.106 – Helle Fotokachelrahmen
+1.20.105 online per Screenshot und offline nach erneuter Online-Aktualisierung vom Nutzer bestätigt. Nur geladene Fotokacheln erhalten 4px Rahmen #F1F7FA und border-box; klassische Kacheln, Bilder, Navigation, Daten und SW unverändert. Syntax geprüft; visueller iPhone-Test und Deployment offen. Rücknahme durch Entfernen der Rahmenregel möglich.
