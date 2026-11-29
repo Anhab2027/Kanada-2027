@@ -21,3 +21,6 @@ Vancouver Aquarium und Ucluelet Aquarium anhand eindeutiger Namen unterscheiden,
 
 ### 1.20.82 – Mobile Tagesbearbeitung
 Textareas im Tageseditor erlauben vertikales Touch-Scrollen und wachsen mit dem Inhalt. Dynamische Aktivitätsfelder werden beim Öffnen, Fokussieren und Tippen über resizeDayText/resizeVisibleDayText angepasst. Leseansicht, Speicherlogik und Importformate unverändert. iPhone-Tastatur und Scrollverhalten praktisch noch zu prüfen.
+
+### 1.20.83 – Whistler-Favorit in Tagesplanung
+Importiertes Highlight Panorama-Rundtour am 06.08. explizit mit Whistler Bergprogramm verknüpfen, als geöffneten Plan-A-Abschnitt vor weiteren Highlight-Verweisen anzeigen; Text aus gespeichertem Highlight lesen. Keine Firestore-Schreibvorgänge oder Importänderungen. Namens- und Datumserkennung isoliert getestet; Live-Anzeige und mögliche Doppelanzeige in ergänzender Highlightliste noch prüfen. 1.20.82 mobile Bearbeitung vom Nutzer erfolgreich getestet.
