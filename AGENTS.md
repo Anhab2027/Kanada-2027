@@ -150,3 +150,6 @@ Screenshot bestätigt gespeicherten Country-Maples-Text, bisherige Satzaufteilun
 
 ### Abschluss Entwicklungspaket 2.0.11 – 30.11.2026
 Nutzer bestätigt Darstellung und Kopierfunktion erfolgreich. Aktive Version main/test 2.0.11, HTML-Blob 702c2926f53790dc1f96a492d9d753504661e328. Keine weitere Buchungslinkrecherche, keine allgemeinen Buchungstexte (Country Maples einzige Ausnahme). Private Handbuchfassung 2.0.11 bereitstellen. Keine vollständige automatisierte End-to-End-, externe Link- oder erneute Offline-Prüfung; keine neue stabile Sicherung ohne Auftrag.
+
+### 2.0.12 – Wetter und Checklisten Titelbilder
+Screenshots zeigen weiße Streifen und abgeschnittene eingebettete Beschriftung. Nur diese beiden Unterseiten verwenden vorhandene beschriftungsfreie Kachel-JPG mit CSS-Titel im unteren Verlauf. Panoramaformat und Fallback erhalten, Startkacheln unverändert. Andere Banner-Markup geprüft, visuelle Prüfung weiterer Motive offen. Keine neuen Assets, SW- oder Datenänderungen. Syntaxprüfung und erneuter Abruf bestanden. Code 2d6eebf66ecbb499a1feac0f5c04b6bb342ae06f. iPhone-Darstellung und Deployment offen.
