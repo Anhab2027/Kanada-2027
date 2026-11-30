@@ -138,3 +138,6 @@ Drei vom Nutzer gelieferte Kartenlinks für Klahanie (PDF 2024), Sandcut (Websei
 
 ### 2.0.8 – Kompakte Stellplatzwünsche
 2.0.7 Darstellung vom Nutzer bestätigt. Nur Unterkunftsübersicht (supplyOnly): kompakte Nummernlisten ohne Klammerhinweise; bei nicht eindeutig numerischem Freitext Verweis auf Weitere Details. Vollständige Preference dort und in Tagesplanung unverändert. Bestehende Buchungslinks behalten, fehlende nicht weiter recherchieren (Nutzerentscheidung). Keine Datenänderung. Drei isolierte Tests und identischer erneuter Abruf bestanden. Code b0a450e7c0a23582166991cd55e00a5fc3a02aed. Vollständiger Syntax-, DOM-, externer Link- und iPhone-Test offen.
+
+### 2.0.9 – Unterkunft und Buchung verknüpfen
+linkedStay ordnet anhand normalisierter Namen und optionaler Aliasse eindeutig zu, bevorzugt eindeutiges Anreisedatum; mehrdeutige Treffer ohne Link. Buchungsdetails lesen Aufenthalt, Stellplatzwünsche, Ausstattung, Zeiten, Hinweise und vorhandene Links direkt aus Unterkunft. Gegenseitige Sprungbuttons mit bestehender Seitennavigation, keine Datenmigration. Ansichten bei Laden und Speichern aktualisiert. Isolierter Zuordnungstest und erneuter Abruf bestanden. Code 9e322f72efbd824fdbacc5c7974e9ffbe9c3800a. Vollständiger DOM-, Syntax-, Live-Daten- und iPhone-Test offen; private Handbuchfassung nach Nutzerprüfung.
