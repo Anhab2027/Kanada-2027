@@ -147,3 +147,6 @@ linkedStay ordnet anhand normalisierter Namen und optionaler Aliasse eindeutig z
 
 ### 2.0.11 – Anfrageformatierung
 Screenshot bestätigt gespeicherten Country-Maples-Text, bisherige Satzaufteilung erzeugt unerwünschte Listenpunkte. Nur dessen Preference in Unterkunftsdetails als unveränderter Freitext mit pre-wrap; Kopierbutton in beiden Ansichten direkt unter Preference. Andere Listen und private Daten unverändert. Syntaxprüfung und identischer Abruf bestanden. Code c0f5d78561d4ab7ed8531ab5b43c8e71f852a13d. Darstellung und Clipboard auf iPhone noch prüfen.
+
+### Abschluss Entwicklungspaket 2.0.11 – 30.11.2026
+Nutzer bestätigt Darstellung und Kopierfunktion erfolgreich. Aktive Version main/test 2.0.11, HTML-Blob 702c2926f53790dc1f96a492d9d753504661e328. Keine weitere Buchungslinkrecherche, keine allgemeinen Buchungstexte (Country Maples einzige Ausnahme). Private Handbuchfassung 2.0.11 bereitstellen. Keine vollständige automatisierte End-to-End-, externe Link- oder erneute Offline-Prüfung; keine neue stabile Sicherung ohne Auftrag.
