@@ -429,7 +429,9 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 .booking-compact-date{color:#C8102E;font-weight:700}
 .booking-compact>summary strong{display:block;font-size:15px;overflow-wrap:anywhere}
 .booking-compact>summary small{display:block;font-size:12px;font-weight:400;color:#526C79}
-.booking-compact>.booking-item{margin:0 0 10px}
+.booking-compact[open]{padding-bottom:12px}
+.booking-compact>.booking-item{margin:0;padding-bottom:4px}
+.booking-compact>.booking-item>strong:first-child{display:none}
 .booking-compact:not([open])>.booking-item{display:none!important}
 </style>
 </head>
@@ -661,7 +663,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 
 </div>
 
-<footer>Kanada 2027 · Version 2.0.3</footer>
+<footer>Kanada 2027 · Version 2.0.4</footer>
 
 </main>
 
