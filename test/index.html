@@ -430,6 +430,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 .booking-compact>summary strong{display:block;font-size:15px;overflow-wrap:anywhere}
 .booking-compact>summary small{display:block;font-size:12px;font-weight:400;color:#526C79}
 .booking-compact>.booking-item{margin:0 0 10px}
+.booking-compact:not([open])>.booking-item{display:none!important}
 </style>
 </head>
 <body>
@@ -660,7 +661,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 
 </div>
 
-<footer>Kanada 2027 · Version 2.0.2</footer>
+<footer>Kanada 2027 · Version 2.0.3</footer>
 
 </main>
 
@@ -904,7 +905,7 @@ function renderBookings(){
  if(state==="Offen"){const countdown=document.createElement("div");countdown.className="booking-countdown";countdown.dataset.date=item.Release||"";countdown.dataset.time=item.ReleaseTime||"";countdown.dataset.kind=item.ReleaseKind||"";div.append(countdown);}
  div.append(details);for(const [label,value] of [["Buchungsnummer",item.Number],["Treffpunkt / Check-in",item.Meeting],["Stornierungsfrist",bkDateFmt(item.Cancel)],["Hinweise",item.Note]])if(value){const field=document.createElement("div");field.className="stay-detail-field";const h=document.createElement("strong");h.textContent=label;const body=document.createElement("div");body.textContent=value;body.style.whiteSpace="pre-wrap";field.append(h,body);details.append(field);}if(/^https?:\/\//i.test(item.Link)){const a=document.createElement("a");a.href=item.Link;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Buchungslink";details.append(a);}
  const edit=document.createElement("button");edit.type="button";edit.className="item-edit";edit.textContent="Bearbeiten";edit.disabled=!bkReady||bkBusy;edit.onclick=()=>{el("bookingForm").hidden=false;el("bookingAdd").hidden=true;bkEdit=item.id;for(const k of bkFields)el("bk"+k).value=item[k]||"";el("bookingHeading").textContent="Buchung bearbeiten";el("bookingHeading").scrollIntoView();};const actions=document.createElement("div");actions.className="item-actions";actions.append(edit);details.append(actions);
- const del=document.createElement("button");del.type="button";del.className="item-delete";del.textContent="Löschen";del.disabled=!bkReady||bkBusy;del.onclick=()=>{if(confirm("Buchung „"+item.Name+"“ wirklich löschen?"))persistBookings(bookings.filter(x=>x.id!==item.id));};actions.append(del);relatedHighlights(div,item.Name,item.Date,"bookings",item.highlightIds);bookingDayLinks(div,item);if(bookingView==="open"){const panel=document.createElement("details");panel.className="booking-compact";const head=document.createElement("summary");const date=document.createElement("span");date.className="booking-compact-date";date.textContent=item.Release?bkDateFmt(item.Release).slice(0,6):"Offen";const info=document.createElement("span");const name=document.createElement("strong");name.textContent=item.Name;const meta=document.createElement("small");meta.textContent=item.Release?[item.ReleaseKind==="Prüfdatum"?"Prüftermin":item.ReleaseKind==="Bestätigt"?"Bestätigt":"Voraussichtlich",item.ReleaseKind!=="Prüfdatum"?(item.ReleaseTime?item.ReleaseTime+" Uhr (DE)":"Uhrzeit offen"):""].filter(Boolean).join(" · "):"Termin unbekannt";info.append(name,meta);head.append(date,info);panel.append(head,div);box.append(panel);}else box.append(div);}
+ const del=document.createElement("button");del.type="button";del.className="item-delete";del.textContent="Löschen";del.disabled=!bkReady||bkBusy;del.onclick=()=>{if(confirm("Buchung „"+item.Name+"“ wirklich löschen?"))persistBookings(bookings.filter(x=>x.id!==item.id));};actions.append(del);relatedHighlights(div,item.Name,item.Date,"bookings",item.highlightIds);bookingDayLinks(div,item);if(bookingView==="open"){const panel=document.createElement("details");panel.className="booking-compact";panel.open=false;panel.addEventListener("toggle",()=>{if(panel.open)for(const other of box.querySelectorAll(".booking-compact[open]"))if(other!==panel)other.open=false;});title.remove();const head=document.createElement("summary");const date=document.createElement("span");date.className="booking-compact-date";date.textContent=item.Release?bkDateFmt(item.Release).slice(0,6):"Offen";const info=document.createElement("span");const name=document.createElement("strong");name.textContent=item.Name;const meta=document.createElement("small");meta.textContent=item.Release?[item.ReleaseKind==="Prüfdatum"?"Prüftermin":item.ReleaseKind==="Bestätigt"?"Bestätigt":"Voraussichtlich",item.ReleaseKind!=="Prüfdatum"?(item.ReleaseTime?item.ReleaseTime+" Uhr (DE)":"Uhrzeit offen"):""].filter(Boolean).join(" · "):"Termin unbekannt";info.append(name,meta);head.append(date,info);panel.append(head,div);box.append(panel);}else box.append(div);}
  renderDayBookings();updateBookingCountdowns();
 }
 el("bookingViews").addEventListener("click",e=>{const btn=e.target.closest("button[data-view]");if(btn){bookingView=btn.dataset.view;renderBookings();}});
