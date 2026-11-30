@@ -117,3 +117,6 @@ Nutzer genehmigt Entfernung des Testbanners und Versionsanzeige 2.0.0. Aktive Ad
 
 ### 2.0.1 – Header-Abstand
 2.0.0 ohne Testbanner per iPhone-Screenshot bestätigt. WEST COAST im oberen iOS-Übergangsbereich unscharf. Letzte panorama-header-Paddingregel von 10 auf 30 CSS-Pixel plus safe-area-inset-top erhöht; Footer 2.0.1. Exakter Rückersetzungsvergleich und erneuter GitHub-Abruf bestanden. Keine JS-, SW- oder Datenänderung. Code 4e2279d4d476e608aca2893ce27ec44232c2c04c. Visuelle Prüfung und Deployment offen.
+
+### 2.0.2 – Kompakte offene Buchungen
+Nur bookingView=open: native aufklappbare booking-compact-Zeilen mit Freigabedatum, Name, Terminart und deutscher Uhrzeit; bestehende vollständige Karte bleibt im Inneren. Unbekannte Freigaben separat am Ende. Vorhandene Sortierung nach Release/ReleaseTime, andere Reiter, Daten und Importformate unverändert. Code e7d5955beb8723e642b75f2b854c2b53b77792bf. Ersetzungsstellen und erneuter Abruf geprüft; vollständige Syntax-, DOM-, Deployment- und iPhone-Prüfung offen.
