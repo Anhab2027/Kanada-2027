@@ -123,3 +123,6 @@ Nur bookingView=open: native aufklappbare booking-compact-Zeilen mit Freigabedat
 
 ### 2.0.3 – Kompakte Buchungen als Akkordeon
 2.0.2 per Screenshot sichtbar. Nur offene Buchungen: initial geschlossen, CSS blendet geschlossenen Karteninhalt explizit aus, toggle schließt andere offene Zeilen, doppelter Titel entfernt. Andere Reiter und private Daten unverändert. Country Maples Terminart separat in privaten Daten ändern, keine fest codierte Ausnahme. Code 9c7441136577f9e5645eb8a2174ba449e79b44a8. Ersetzungsstellen und erneuter Abruf geprüft; Syntax-, DOM-, Deployment- und iPhone-Test offen.
+
+### 2.0.4 – Abstand in offenen Buchungskarten
+Screenshot bestätigt kompakte Übersicht; aufgeklappt fehlte unterer Abstand. Nur booking-compact: 12px unteres Panel-Padding im offenen Zustand, 4px Kartenpadding, redundanten direkten Titel zusätzlich per CSS ausblenden. Keine Datenänderung. Code 3addf79cc96f9dced61ca1b0d923d8b8b86d6ffc. Abruf geprüft; visuelle Prüfung und vollständiger Funktionstest offen.
