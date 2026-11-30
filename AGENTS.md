@@ -135,3 +135,6 @@ Zentrale appendCampgroundMap-Funktion für Goldstream und Englishman River Falls
 
 ### 2.0.7 – Vollständige Campingplatzkarten
 Drei vom Nutzer gelieferte Kartenlinks für Klahanie (PDF 2024), Sandcut (Webseite) und Capilano River RV Park (JPG) ergänzt. Alle elf Namenszuordnungen und zwei Negativfälle isoliert geprüft, erneuter Codeabruf identisch. Keine Datenänderung. Code c975c5538ed707ff9acc56943eca000fe88145b3. Externe Erreichbarkeit, vollständige Buchungslinkprüfung, Deployment und iPhone-Test offen. Privates Handbuch nach Abschluss des Gesamtpakets.
+
+### 2.0.8 – Kompakte Stellplatzwünsche
+2.0.7 Darstellung vom Nutzer bestätigt. Nur Unterkunftsübersicht (supplyOnly): kompakte Nummernlisten ohne Klammerhinweise; bei nicht eindeutig numerischem Freitext Verweis auf Weitere Details. Vollständige Preference dort und in Tagesplanung unverändert. Bestehende Buchungslinks behalten, fehlende nicht weiter recherchieren (Nutzerentscheidung). Keine Datenänderung. Drei isolierte Tests und identischer erneuter Abruf bestanden. Code b0a450e7c0a23582166991cd55e00a5fc3a02aed. Vollständiger Syntax-, DOM-, externer Link- und iPhone-Test offen.
