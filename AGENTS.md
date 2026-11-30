@@ -156,3 +156,6 @@ Screenshots zeigen weiße Streifen und abgeschnittene eingebettete Beschriftung.
 
 ### 2.0.13 – Hochauflösende Titelbilder
 Nutzer lud Banner-Wetter.jpg und Banner-Checklisten.jpg ins Hauptverzeichnis; beide visuell geprüft. Nur diese Unterseiten nutzen neue KI-Panoramen, weiße SVG-Symbole und responsive CSS-Titel. Startkacheln und alte Assets unverändert. SW-Bannerliste um beide ergänzt, Cache-Name und Datenlogik unverändert. Syntax und erneuter Abruf beider Dateien bestanden. HTML 8ae016e260aa4a45d0c022e44ccac2de56f5f022, SW 0a37442f1e1f619e0ceb7d61e1735584ceb64072. iPhone- und Offline-Test offen; privates Handbuch nach Bestätigung aktualisieren.
+
+### Abschluss 2.0.13
+Nutzer bestätigt am 30.11.2026 die Darstellung beider neuen Titelbilder und den Offline-Test. Bildkorrekturen abgeschlossen. Kein vollständiger erneuter End-to-End-Test; keine Änderung privater Daten oder Sicherungsbranches.
