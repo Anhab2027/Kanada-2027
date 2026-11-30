@@ -153,3 +153,6 @@ Nutzer bestätigt Darstellung und Kopierfunktion erfolgreich. Aktive Version mai
 
 ### 2.0.12 – Wetter und Checklisten Titelbilder
 Screenshots zeigen weiße Streifen und abgeschnittene eingebettete Beschriftung. Nur diese beiden Unterseiten verwenden vorhandene beschriftungsfreie Kachel-JPG mit CSS-Titel im unteren Verlauf. Panoramaformat und Fallback erhalten, Startkacheln unverändert. Andere Banner-Markup geprüft, visuelle Prüfung weiterer Motive offen. Keine neuen Assets, SW- oder Datenänderungen. Syntaxprüfung und erneuter Abruf bestanden. Code 2d6eebf66ecbb499a1feac0f5c04b6bb342ae06f. iPhone-Darstellung und Deployment offen.
+
+### 2.0.13 – Hochauflösende Titelbilder
+Nutzer lud Banner-Wetter.jpg und Banner-Checklisten.jpg ins Hauptverzeichnis; beide visuell geprüft. Nur diese Unterseiten nutzen neue KI-Panoramen, weiße SVG-Symbole und responsive CSS-Titel. Startkacheln und alte Assets unverändert. SW-Bannerliste um beide ergänzt, Cache-Name und Datenlogik unverändert. Syntax und erneuter Abruf beider Dateien bestanden. HTML 8ae016e260aa4a45d0c022e44ccac2de56f5f022, SW 0a37442f1e1f619e0ceb7d61e1735584ceb64072. iPhone- und Offline-Test offen; privates Handbuch nach Bestätigung aktualisieren.
