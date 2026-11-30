@@ -663,7 +663,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 
 </div>
 
-<footer>Kanada 2027 · Version 2.0.10</footer>
+<footer>Kanada 2027 · Version 2.0.11</footer>
 
 </main>
 
@@ -922,9 +922,8 @@ function countryMaplesCopy(parent,item){
 }
 function bookingAccommodation(parent,b){
  if(!stayReady)return;const x=linkedStay(b);if(!x)return;
- for(const [label,value] of [["Aufenthalt",bkDateFmt(x.In)+" – "+bkDateFmt(x.Out)],["Stellplatz / Zimmer",x.Room],["Stellplatzwünsche",x.Preference],["Ausstattung",x.Amenities],["Check-in / Check-out",[x.InTime,x.OutTime].filter(Boolean).join(" / ")],["Hinweise zur Unterkunft",x.Note===b.Note?"":x.Note]])if(value){const f=document.createElement("div");f.className="stay-detail-field";const t=document.createElement("strong");t.textContent=label;const v=document.createElement("div");v.style.whiteSpace="pre-wrap";v.textContent=value;f.append(t,v);parent.append(f);}
+ for(const [label,value] of [["Aufenthalt",bkDateFmt(x.In)+" – "+bkDateFmt(x.Out)],["Stellplatz / Zimmer",x.Room],["Stellplatzwünsche",x.Preference],["Ausstattung",x.Amenities],["Check-in / Check-out",[x.InTime,x.OutTime].filter(Boolean).join(" / ")],["Hinweise zur Unterkunft",x.Note===b.Note?"":x.Note]])if(value){const f=document.createElement("div");f.className="stay-detail-field";const t=document.createElement("strong");t.textContent=label;const v=document.createElement("div");v.style.whiteSpace="pre-wrap";v.textContent=value;f.append(t,v);if(label==="Stellplatzwünsche")countryMaplesCopy(f,x);parent.append(f);}
  for(const [label,url] of [["Homepage",x.Website],["Buchungslink",x.Link===b.Link?"":x.Link]])if(/^https?:\/\//i.test(url||"")){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;parent.append(a);}
- countryMaplesCopy(parent,x);
  accommodationJump(parent,"accommodation",x.id,"Zur Unterkunft");
 }
 function renderBookings(){
@@ -987,7 +986,7 @@ function renderStays(){refreshTripMap();
  p.textContent=item.In.split("-").reverse().join(".")+" – "+item.Out.split("-").reverse().join(".")+" · "+nights+(nights===1?" Nacht":" Nächte");div.append(p);
  const status=document.createElement("span");status.textContent=item.State;status.style.color=item.State==="Gebucht"?"#166534":item.State==="Noch zu buchen"?"#B45309":"#254657";status.style.fontWeight="600";div.append(status);
  const details=document.createElement("details");details.className="stay-details";const summary=document.createElement("summary");summary.textContent="Weitere Details";details.append(summary);const campground=campSummary(div,item,true);
- for(const [label,value] of [["Stellplatz / Zimmer",campground?"":item.Room],["Adresse",item.Address],["Stellplatzwünsche",item.Preference],["Ausstattung",campground?campExtraAmenities(item):item.Amenities],["Anfahrt",item.Directions],["Hinweise",item.Note]])if(value){const line=document.createElement("div");line.style.whiteSpace="pre-wrap";line.style.overflowWrap="anywhere";line.className="stay-detail-field";const heading=document.createElement("strong");heading.textContent=label;line.append(heading);if(["Hinweise","Ausstattung","Stellplatzwünsche"].includes(label)){const parts=String(value).split(/\n+|(?<=[.!?;])\s+(?=[A-ZÄÖÜ])/).map(v=>v.trim()).filter(Boolean);const ul=document.createElement("ul");for(const part of parts){const li=document.createElement("li");li.textContent=part;ul.append(li);}line.append(ul);}else{const body=document.createElement("div");body.textContent=value;line.append(body);}details.append(line);}
+ for(const [label,value] of [["Stellplatz / Zimmer",campground?"":item.Room],["Adresse",item.Address],["Stellplatzwünsche",item.Preference],["Ausstattung",campground?campExtraAmenities(item):item.Amenities],["Anfahrt",item.Directions],["Hinweise",item.Note]])if(value){const line=document.createElement("div");line.style.whiteSpace="pre-wrap";line.style.overflowWrap="anywhere";line.className="stay-detail-field";const heading=document.createElement("strong");heading.textContent=label;line.append(heading);if(label==="Stellplatzwünsche"&&/country\s+maples/i.test(item.Name)){const body=document.createElement("div");body.style.whiteSpace="pre-wrap";body.textContent=value;line.append(body);countryMaplesCopy(line,item);}else if(["Hinweise","Ausstattung","Stellplatzwünsche"].includes(label)){const parts=String(value).split(/\n+|(?<=[.!?;])\s+(?=[A-ZÄÖÜ])/).map(v=>v.trim()).filter(Boolean);const ul=document.createElement("ul");for(const part of parts){const li=document.createElement("li");li.textContent=part;ul.append(li);}line.append(ul);}else{const body=document.createElement("div");body.textContent=value;line.append(body);}details.append(line);}
  const times=document.createElement("div");times.textContent=[item.InTime&&"Check-in "+item.InTime,item.OutTime&&"Check-out "+item.OutTime].filter(Boolean).join(" · ");div.append(times);
  div.append(details);function link(label,url){const a=document.createElement("a");a.textContent=label;a.href=url;a.target="_blank";a.rel="noopener noreferrer";if(label==="Navigation öffnen"){a.className="stay-navigation";a.textContent="Navigation öffnen";redCardTitle(a,"pin");div.append(a);}else details.append(a);}
  appendCampgroundMap(details,item.Name);
@@ -996,7 +995,6 @@ function renderStays(){refreshTripMap();
  if(/^https?:\/\//i.test(item.Website||""))link("Homepage",item.Website);
  if(item.Phone){const number=item.Phone.replace(/[^+0-9]/g,"");if(/^\+?\d{3,20}$/.test(number))link("Telefon: "+item.Phone,"tel:"+number);}
  if(item.Email&&/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(item.Email))link("E-Mail: "+item.Email,"mailto:"+item.Email);
- countryMaplesCopy(details,item);
  for(const booking of bookings.filter(b=>linkedStay(b)?.id===item.id))accommodationJump(details,"bookings",booking.id,"Zur Buchung: "+booking.Name);
  const b=document.createElement("button");b.type="button";b.className="item-edit";b.textContent="Bearbeiten";b.disabled=stayBusy||!stayReady;b.onclick=()=>{el("stayForm").hidden=false;el("stayAdd").hidden=true;stayEdit=item.id;for(const k of stayFields)el("stay"+k).value=item[k]||"";el("stayHeading").textContent="Unterkunft bearbeiten";el("stayHeading").scrollIntoView({block:"start"});};const actions=document.createElement("div");actions.className="item-actions";actions.append(b);details.append(actions);
  const del=document.createElement("button");del.type="button";del.className="item-delete";del.textContent="Löschen";del.disabled=stayBusy||!stayReady;del.onclick=async()=>{
