@@ -129,3 +129,6 @@ Screenshot bestätigt kompakte Übersicht; aufgeklappt fehlte unterer Abstand. N
 
 ### 2.0.5 – Campingplatzkarten
 Zentrale appendCampgroundMap-Funktion für Goldstream und Englishman River Falls (PDF), Stamp River (interaktives Buchungsportal). Anzeige unter Weitere Details in Buchungen und Unterkünften. Keine Datenmigration. Code 988cde8942d4df56327242d9636a936c65277f7b; erneuter Abruf und beide Aufrufstellen geprüft. Syntax-, DOM-, Link- und iPhone-Test sowie Deployment offen. Weitere Karten nur mit belegten URLs ergänzen. Keine Buchungsstrategien, Buchungstexte oder Kalenderexport gewünscht.
+
+### 2.0.6 – Weitere Campingplatzkarten
+2.0.5 und privater Patch (9 Änderungen, 0 Konflikte) vom Nutzer bestätigt. Fünf weitere Kartenlinks für Salish Seaside, Country Maples, Surf Grove, Living Forest und Riverside ergänzt. Isolierter Funktionstest für acht Campingplatznamen und Hotel-Negativfall bestanden; erneuter Abruf geprüft. Code e0ecc8e6fa2ac223642b7f481b42776ba094de8e. Sandcut, Klahanie und Capilano sowie vollständige Buchungslinkprüfung offen; keine privaten Datenänderungen. Vollständiger Link-, Syntax-, DOM-, Deployment- und iPhone-Test offen. Privates Handbuch erst nach Abschluss des gesamten Pakets aktualisieren.
