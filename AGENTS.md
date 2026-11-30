@@ -144,3 +144,6 @@ linkedStay ordnet anhand normalisierter Namen und optionaler Aliasse eindeutig z
 
 ### 2.0.10 – Country Maples Kopierfunktion
 2.0.9 vom Nutzer erfolgreich getestet. Ausnahmsweise englische Buchungsanfrage für Country Maples gewünscht. countryMaplesCopy kopiert ausschließlich dort den privaten Preference-Wert in Unterkunfts- und Buchungsdetails; manueller Fallback bei Clipboard-Fehler. Anfrage selbst privat über Unterkunft bearbeiten, nicht im Repository speichern. Keine Datenmigration. Syntaxprüfung (Imports entfernt) und identischer Abruf bestanden. Code eb427bd25497d6f482c53e097b46c5d8c481fa75. iPhone-Clipboard und private Texteingabe noch offen.
+
+### 2.0.11 – Anfrageformatierung
+Screenshot bestätigt gespeicherten Country-Maples-Text, bisherige Satzaufteilung erzeugt unerwünschte Listenpunkte. Nur dessen Preference in Unterkunftsdetails als unveränderter Freitext mit pre-wrap; Kopierbutton in beiden Ansichten direkt unter Preference. Andere Listen und private Daten unverändert. Syntaxprüfung und identischer Abruf bestanden. Code c0f5d78561d4ab7ed8531ab5b43c8e71f852a13d. Darstellung und Clipboard auf iPhone noch prüfen.
