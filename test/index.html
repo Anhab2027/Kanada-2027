@@ -663,7 +663,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 
 </div>
 
-<footer>Kanada 2027 · Version 2.0.6</footer>
+<footer>Kanada 2027 · Version 2.0.7</footer>
 
 </main>
 
@@ -901,7 +901,7 @@ document.addEventListener("visibilitychange",updateBookingCountdowns);
 let bookingView=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Berlin"})<"2027-07-17"?"open":"date";
 function bookingCategory(x){const n=x.Name||"";return /condor|flug|flight/i.test(n)?"Flüge":/ferries|fähre|ferry/i.test(n)?"Fähren":/canadream|wohnmobil|rv rental/i.test(n)?"Wohnmobil":/campground|hotel|hyatt|rv park|rv resort|rv haven|surf grove|living forest|klahanie|country maples|blue horizon/i.test(n)?"Unterkünfte":/tour|whale|kayak|gondol|big bus|lookout|zipline|hot springs/i.test(n)?"Ausflüge":"Sonstiges";}
 function appendCampgroundMap(parent,name){
- const maps=[[/salish seaside/i,"Webseite","https://www.salishseasidervhaven.com/rvresort-site-map"],[/country maples/i,"PDF","https://www.holidaytrailsresorts.com/wp-content/uploads/2018/05/country-maples-map-2018.pdf"],[/surf grove/i,"Webseite","https://surfgrove.com/tofino-camping/map/"],[/living forest/i,"interaktiv","https://www.livingforest.com/cmaster/ParkMap.htm"],[/riverside/i,"PDF","https://www.parkbridge.com/public/uploads/ckeditor/1777303619_6e84cbc337d92d15766e.pdf"],[/goldstream/i,"PDF","https://nrs.objectstore.gov.bc.ca/kuwyyf/goldstream_park_campground_map_efaee751b7.pdf"],[/englishman river falls/i,"PDF","https://nrs.objectstore.gov.bc.ca/kuwyyf/englishman_river_falls_park_map_e123b9804d.pdf"],[/stamp river/i,"interaktiv","https://camping.bcparks.ca/create-booking/results?resourceLocationId=-2147483530&mapId=-2147483401&searchTabGroupId=0&bookingCategoryId=0&nights=1&isReserving=true&equipmentId=-32768&subEquipmentId=-32768&partySize=1"]];
+ const maps=[[/klahanie/i,"PDF","https://users.neo.registeredsite.com/4/4/5/20592544/assets/Klahanie-Camp-WEBMap-2024.pdf"],[/sandcut/i,"Webseite","https://sandcut.ca/grounds/"],[/capilano.*rv/i,"JPG","https://www.capilanoriverrvpark.com/Content/images/rvpark_map_large.jpg"],[/salish seaside/i,"Webseite","https://www.salishseasidervhaven.com/rvresort-site-map"],[/country maples/i,"PDF","https://www.holidaytrailsresorts.com/wp-content/uploads/2018/05/country-maples-map-2018.pdf"],[/surf grove/i,"Webseite","https://surfgrove.com/tofino-camping/map/"],[/living forest/i,"interaktiv","https://www.livingforest.com/cmaster/ParkMap.htm"],[/riverside/i,"PDF","https://www.parkbridge.com/public/uploads/ckeditor/1777303619_6e84cbc337d92d15766e.pdf"],[/goldstream/i,"PDF","https://nrs.objectstore.gov.bc.ca/kuwyyf/goldstream_park_campground_map_efaee751b7.pdf"],[/englishman river falls/i,"PDF","https://nrs.objectstore.gov.bc.ca/kuwyyf/englishman_river_falls_park_map_e123b9804d.pdf"],[/stamp river/i,"interaktiv","https://camping.bcparks.ca/create-booking/results?resourceLocationId=-2147483530&mapId=-2147483401&searchTabGroupId=0&bookingCategoryId=0&nights=1&isReserving=true&equipmentId=-32768&subEquipmentId=-32768&partySize=1"]];
  const m=maps.find(x=>x[0].test(name||""));if(!m)return;
  const a=document.createElement("a");a.href=m[2];a.target="_blank";a.rel="noopener noreferrer";a.textContent="Campingplatzplan ("+m[1]+")";parent.append(a);
 }
