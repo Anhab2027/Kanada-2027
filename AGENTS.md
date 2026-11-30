@@ -126,3 +126,6 @@ Nur bookingView=open: native aufklappbare booking-compact-Zeilen mit Freigabedat
 
 ### 2.0.4 – Abstand in offenen Buchungskarten
 Screenshot bestätigt kompakte Übersicht; aufgeklappt fehlte unterer Abstand. Nur booking-compact: 12px unteres Panel-Padding im offenen Zustand, 4px Kartenpadding, redundanten direkten Titel zusätzlich per CSS ausblenden. Keine Datenänderung. Code 3addf79cc96f9dced61ca1b0d923d8b8b86d6ffc. Abruf geprüft; visuelle Prüfung und vollständiger Funktionstest offen.
+
+### 2.0.5 – Campingplatzkarten
+Zentrale appendCampgroundMap-Funktion für Goldstream und Englishman River Falls (PDF), Stamp River (interaktives Buchungsportal). Anzeige unter Weitere Details in Buchungen und Unterkünften. Keine Datenmigration. Code 988cde8942d4df56327242d9636a936c65277f7b; erneuter Abruf und beide Aufrufstellen geprüft. Syntax-, DOM-, Link- und iPhone-Test sowie Deployment offen. Weitere Karten nur mit belegten URLs ergänzen. Keine Buchungsstrategien, Buchungstexte oder Kalenderexport gewünscht.
