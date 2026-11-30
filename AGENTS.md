@@ -132,3 +132,6 @@ Zentrale appendCampgroundMap-Funktion für Goldstream und Englishman River Falls
 
 ### 2.0.6 – Weitere Campingplatzkarten
 2.0.5 und privater Patch (9 Änderungen, 0 Konflikte) vom Nutzer bestätigt. Fünf weitere Kartenlinks für Salish Seaside, Country Maples, Surf Grove, Living Forest und Riverside ergänzt. Isolierter Funktionstest für acht Campingplatznamen und Hotel-Negativfall bestanden; erneuter Abruf geprüft. Code e0ecc8e6fa2ac223642b7f481b42776ba094de8e. Sandcut, Klahanie und Capilano sowie vollständige Buchungslinkprüfung offen; keine privaten Datenänderungen. Vollständiger Link-, Syntax-, DOM-, Deployment- und iPhone-Test offen. Privates Handbuch erst nach Abschluss des gesamten Pakets aktualisieren.
+
+### 2.0.7 – Vollständige Campingplatzkarten
+Drei vom Nutzer gelieferte Kartenlinks für Klahanie (PDF 2024), Sandcut (Webseite) und Capilano River RV Park (JPG) ergänzt. Alle elf Namenszuordnungen und zwei Negativfälle isoliert geprüft, erneuter Codeabruf identisch. Keine Datenänderung. Code c975c5538ed707ff9acc56943eca000fe88145b3. Externe Erreichbarkeit, vollständige Buchungslinkprüfung, Deployment und iPhone-Test offen. Privates Handbuch nach Abschluss des Gesamtpakets.
