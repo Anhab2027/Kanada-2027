@@ -663,7 +663,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 
 </div>
 
-<footer>Kanada 2027 · Version 2.0.9</footer>
+<footer>Kanada 2027 · Version 2.0.10</footer>
 
 </main>
 
@@ -916,10 +916,15 @@ function accommodationJump(parent,page,id,label){
  const btn=document.createElement("button");btn.type="button";btn.className="highlight-jump";btn.textContent=label;redCardTitle(btn,page==="bookings"?"calendar":"♧");
  btn.onclick=()=>{if(dayEditing||dayBusy||stayBusy||bkBusy)return;if(!el("stayForm").hidden||!el("bookingForm").hidden){alert("Bitte die Bearbeitung zuerst speichern oder abbrechen.");return;}if(page==="bookings"){bookingView="all";renderBookings();}showPage(page);const attr=page==="bookings"?"bookingId":"stayId";const root=el(page==="bookings"?"bookingOpen":"stayList");const target=[...root.querySelectorAll(page==="bookings"?"[data-booking-id]":"[data-stay-id]")].find(n=>n.dataset[attr]===String(id));if(target){const d=target.querySelector("details.stay-details");if(d)d.open=true;requestAnimationFrame(()=>target.scrollIntoView({block:"start"}));}};parent.append(btn);
 }
+function countryMaplesCopy(parent,item){
+ if(!/country\s+maples/i.test(item.Name)||!item.Preference)return;
+ const btn=document.createElement("button");btn.type="button";btn.className="highlight-jump";btn.textContent="Anfrage kopieren";btn.onclick=async()=>{try{await navigator.clipboard.writeText(item.Preference);btn.textContent="✓ Kopiert";}catch(e){const area=document.createElement("textarea");area.value=item.Preference;area.readOnly=true;area.setAttribute("aria-label","Anfrage zum manuellen Kopieren");parent.append(area);area.focus();area.select();btn.textContent="Text bitte manuell kopieren";}};parent.append(btn);
+}
 function bookingAccommodation(parent,b){
  if(!stayReady)return;const x=linkedStay(b);if(!x)return;
  for(const [label,value] of [["Aufenthalt",bkDateFmt(x.In)+" – "+bkDateFmt(x.Out)],["Stellplatz / Zimmer",x.Room],["Stellplatzwünsche",x.Preference],["Ausstattung",x.Amenities],["Check-in / Check-out",[x.InTime,x.OutTime].filter(Boolean).join(" / ")],["Hinweise zur Unterkunft",x.Note===b.Note?"":x.Note]])if(value){const f=document.createElement("div");f.className="stay-detail-field";const t=document.createElement("strong");t.textContent=label;const v=document.createElement("div");v.style.whiteSpace="pre-wrap";v.textContent=value;f.append(t,v);parent.append(f);}
  for(const [label,url] of [["Homepage",x.Website],["Buchungslink",x.Link===b.Link?"":x.Link]])if(/^https?:\/\//i.test(url||"")){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;parent.append(a);}
+ countryMaplesCopy(parent,x);
  accommodationJump(parent,"accommodation",x.id,"Zur Unterkunft");
 }
 function renderBookings(){
@@ -991,6 +996,7 @@ function renderStays(){refreshTripMap();
  if(/^https?:\/\//i.test(item.Website||""))link("Homepage",item.Website);
  if(item.Phone){const number=item.Phone.replace(/[^+0-9]/g,"");if(/^\+?\d{3,20}$/.test(number))link("Telefon: "+item.Phone,"tel:"+number);}
  if(item.Email&&/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(item.Email))link("E-Mail: "+item.Email,"mailto:"+item.Email);
+ countryMaplesCopy(details,item);
  for(const booking of bookings.filter(b=>linkedStay(b)?.id===item.id))accommodationJump(details,"bookings",booking.id,"Zur Buchung: "+booking.Name);
  const b=document.createElement("button");b.type="button";b.className="item-edit";b.textContent="Bearbeiten";b.disabled=stayBusy||!stayReady;b.onclick=()=>{el("stayForm").hidden=false;el("stayAdd").hidden=true;stayEdit=item.id;for(const k of stayFields)el("stay"+k).value=item[k]||"";el("stayHeading").textContent="Unterkunft bearbeiten";el("stayHeading").scrollIntoView({block:"start"});};const actions=document.createElement("div");actions.className="item-actions";actions.append(b);details.append(actions);
  const del=document.createElement("button");del.type="button";del.className="item-delete";del.textContent="Löschen";del.disabled=stayBusy||!stayReady;del.onclick=async()=>{
