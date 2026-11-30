@@ -141,3 +141,6 @@ Drei vom Nutzer gelieferte Kartenlinks für Klahanie (PDF 2024), Sandcut (Websei
 
 ### 2.0.9 – Unterkunft und Buchung verknüpfen
 linkedStay ordnet anhand normalisierter Namen und optionaler Aliasse eindeutig zu, bevorzugt eindeutiges Anreisedatum; mehrdeutige Treffer ohne Link. Buchungsdetails lesen Aufenthalt, Stellplatzwünsche, Ausstattung, Zeiten, Hinweise und vorhandene Links direkt aus Unterkunft. Gegenseitige Sprungbuttons mit bestehender Seitennavigation, keine Datenmigration. Ansichten bei Laden und Speichern aktualisiert. Isolierter Zuordnungstest und erneuter Abruf bestanden. Code 9e322f72efbd824fdbacc5c7974e9ffbe9c3800a. Vollständiger DOM-, Syntax-, Live-Daten- und iPhone-Test offen; private Handbuchfassung nach Nutzerprüfung.
+
+### 2.0.10 – Country Maples Kopierfunktion
+2.0.9 vom Nutzer erfolgreich getestet. Ausnahmsweise englische Buchungsanfrage für Country Maples gewünscht. countryMaplesCopy kopiert ausschließlich dort den privaten Preference-Wert in Unterkunfts- und Buchungsdetails; manueller Fallback bei Clipboard-Fehler. Anfrage selbst privat über Unterkunft bearbeiten, nicht im Repository speichern. Keine Datenmigration. Syntaxprüfung (Imports entfernt) und identischer Abruf bestanden. Code eb427bd25497d6f482c53e097b46c5d8c481fa75. iPhone-Clipboard und private Texteingabe noch offen.
