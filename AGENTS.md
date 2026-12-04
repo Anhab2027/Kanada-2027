@@ -159,3 +159,6 @@ Nutzer lud Banner-Wetter.jpg und Banner-Checklisten.jpg ins Hauptverzeichnis; be
 
 ### Abschluss 2.0.13
 Nutzer bestätigt am 30.11.2026 die Darstellung beider neuen Titelbilder und den Offline-Test. Bildkorrekturen abgeschlossen. Kein vollständiger erneuter End-to-End-Test; keine Änderung privater Daten oder Sicherungsbranches.
+
+### 2.0.14 – Kompakte Importverwaltung
+Nur Menüstruktur Mehr / Sicherung und Import: Aktualisierte Reiseplanung übernehmen und Highlights importieren direkt sichtbar; Unterkünfte, Buchungen, Reiseetappen, vorbereitete Buchungen und Tagesplanung unter initial geschlossenem Abschnitt Erweiterte Importfunktionen. Highlight-Bereinigung bleibt im Highlight-Bereich. Alle IDs und JavaScript unverändert, Datensicherung separat unverändert. ID-Vergleich, identischer Skriptbereich und erneuter HTML-Abruf bestanden. Keine Datenmigration, keine SW-Änderung. Code-Commit b5cc62ca6430e15c2c235ffc26fce062529980fd. Deployment, iPhone- und DOM-Funktionstest offen.
