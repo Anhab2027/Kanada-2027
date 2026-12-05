@@ -165,3 +165,6 @@ Nur Menüstruktur Mehr / Sicherung und Import: Aktualisierte Reiseplanung übern
 
 ### 2.0.15 – Einheitliche Fährkarten
 Nur Leseansicht: ferryCardLayout übernimmt am 04.08. die bekannte morgendliche Fährzeile in die vorhandene strukturierte Zeitdarstellung, sofern noch keine separaten Strecken- oder Zeitfelder vorhanden sind. Abfahrt Morgens, Ankunft Offen; keine unbestätigten Uhrzeiten erfinden. Andere Schritte, Details, Links, Status und vorhandene strukturierte Angaben bleiben erhalten. Keine Firestore-, Import- oder SW-Änderung. Isolierter Transformations-, Erhaltungs-, Wiederholungs- und Datumstest sowie erneuter HTML-Abruf bestanden; vollständige Skriptsyntax, DOM, Deployment und iPhone-Test offen. Code ff07d593c23afb8364cb32d1da91c35d363b8b04.
+
+### 2.0.16 – Vorläufige Fährzeiten
+FerryCardLayout zeigt bei unveränderter bekannter Rückfahrt-Freitextzeile vorläufige Planungszeiten und Terminalhinweis statt Morgens/Offen. Buchungsstatus und bestehende strukturierte Zeitangaben bleiben unverändert. Keine Fahrplanbestätigung, keine Firestore- oder SW-Änderung. Isolierter Transformations- und Erhaltungstest sowie erneuter Abruf bestanden. Vollständige Syntaxprüfung, Deployment und iPhone-Test offen. Code 868f3d21a5985b5737a14edd8da8d66431d732e7.
