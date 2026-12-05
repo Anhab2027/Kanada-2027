@@ -168,3 +168,6 @@ Nur Leseansicht: ferryCardLayout übernimmt am 04.08. die bekannte morgendliche 
 
 ### 2.0.16 – Vorläufige Fährzeiten
 FerryCardLayout zeigt bei unveränderter bekannter Rückfahrt-Freitextzeile vorläufige Planungszeiten und Terminalhinweis statt Morgens/Offen. Buchungsstatus und bestehende strukturierte Zeitangaben bleiben unverändert. Keine Fahrplanbestätigung, keine Firestore- oder SW-Änderung. Isolierter Transformations- und Erhaltungstest sowie erneuter Abruf bestanden. Vollständige Syntaxprüfung, Deployment und iPhone-Test offen. Code 868f3d21a5985b5737a14edd8da8d66431d732e7.
+
+### 2.0.17 – Flexibles Fährzeitfenster
+FerryCardLayout zeigt ein gewünschtes Abfahrtsfenster mit daraus abgeleiteter Ankunftsspanne, bevorzugter Verbindung unter Fahrplanvorbehalt und relativem Terminalhinweis. ferryBookingWish ergänzt den Hinweis in der Buchungsansicht ausschließlich für die offene Rückfahrt ohne gespeicherte separate Uhrzeit. Vorhandene strukturierte Angaben, Buchungsstatus, Nutzertexte, Firestore, Import und SW bleiben unverändert. Isolierte Transformations- und Zuordnungstests sowie erneuter HTML-Abruf bestanden. Vollständige Syntaxprüfung, Deployment und iPhone-Test offen. Code d8ad2698eeba2384801b4b848895c2a1bf74ad08.
