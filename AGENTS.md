@@ -177,3 +177,6 @@ Screenshot zeigte unveränderte Rückfahrtkarte: bisheriges Erkennungskriterium 
 
 ### 2.0.19 – Zielankunft Klahanie
 klahanieArrivalCard ergänzt ausschließlich in der Leseansicht des 04.08. einen vorläufigen Ankunftshinweis, sofern keine eigenen Ankunfts- oder strukturierten Zeitangaben vorhanden sind. Bestehende Untertitel, Schritte, Details und Buchungsstatus bleiben erhalten. Keine Änderung der Fährplanung, Firestore-Daten, Importe oder SW. Isolierter Erhaltungs-, Datums- und Wiederholbarkeitstest sowie erneuter HTML-Abruf bestanden. Vollständige Skriptsyntax, Deployment und iPhone-Test offen. Code 9a98c8423518bb8575d0e515b8e237f95fac2e61.
+
+### 2.0.20 – Check-in-Zeit Hinfähre
+outboundFerryTiming korrigiert nur in der Leseansicht des 20.07. die bekannte Terminalzeit bei unveränderter Abfahrt 17:00 sowie die bekannte Ersteinkaufszeit. Check-in-Zeitfenster bei Buchung erneut prüfen. Abweichende eigene Texte, andere Tage, Firestore, Importe und SW unverändert. Isolierter Transformations-, Erhaltungs- und Wiederholbarkeitstest sowie erneuter HTML-Abruf bestanden. Vollständige Skriptsyntax, Deployment und iPhone-Test offen. Code 096713f39a604fc9eee06473a481479cb731e1c7.
