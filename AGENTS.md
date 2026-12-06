@@ -180,3 +180,6 @@ klahanieArrivalCard ergänzt ausschließlich in der Leseansicht des 04.08. einen
 
 ### 2.0.20 – Check-in-Zeit Hinfähre
 outboundFerryTiming korrigiert nur in der Leseansicht des 20.07. die bekannte Terminalzeit bei unveränderter Abfahrt 17:00 sowie die bekannte Ersteinkaufszeit. Check-in-Zeitfenster bei Buchung erneut prüfen. Abweichende eigene Texte, andere Tage, Firestore, Importe und SW unverändert. Isolierter Transformations-, Erhaltungs- und Wiederholbarkeitstest sowie erneuter HTML-Abruf bestanden. Vollständige Skriptsyntax, Deployment und iPhone-Test offen. Code 096713f39a604fc9eee06473a481479cb731e1c7.
+
+### 2.0.21 – Reihenfolge der Reiseetappen
+orderedRoutes sortiert nach Datum und innerhalb eines Tages nur bei einer eindeutigen vollständigen Kette aus Start/Ziel (normalisierte exakte Namen). Bei mehrdeutigen, unterbrochenen oder zyklischen Ketten bleibt die bisherige Reihenfolge erhalten. Etappenliste, Tagesübersicht und Karten verwenden dieselbe Sortierung; Bearbeitung behält die Arrayposition. Keine Migration oder Änderung gespeicherter persönlicher Daten, Importformate und SW unverändert. Isolierter Ketten-, Erhaltungs- und Fallbacktest sowie erneuter HTML-Abruf bestanden; vollständige Skriptsyntax, Live-Daten, Deployment und iPhone-Test offen. HTML-Offlineexport separat unverändert. Code 7ae61b1dd9933c910d2929ed7ba709c289617012.
