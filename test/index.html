@@ -666,7 +666,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 
 </div>
 
-<footer>Kanada 2027 · Version 2.0.31</footer>
+<footer>Kanada 2027 · Version 2.0.32</footer>
 
 </main>
 
@@ -1107,7 +1107,7 @@ function cardNavigation(card,x){const context=[x.title,x.subtitle,...(x.steps||[
 
 function dayStayNameKey(value){const key=String(value||"").normalize("NFKD").toLowerCase().replace(/[^a-z0-9]/g,"");const aliases={hotelbluehorizon:"bluehorizonhotel",bluehorizonhotelvancouver:"bluehorizonhotel",sandcutwildernesscampground:"sandcutwildernessbeachcampground",englishmanriverfalls:"englishmanriverfallscampground",riversidervresortwhistler:"riversidewhistler"};return aliases[key]||key;}
 function dayStayTarget(x){if(!stayReady||!x)return null;const key=dayStayNameKey(x.title);if(!key)return null;if(key==="englishmanriverfallscampground"&&dayStayNameKey(x.title)===dayStayNameKey("Englishman River Falls")&&!/campground/i.test(x.title)&&!/🛏/.test(x.icon||""))return null;const matches=[...el("dayStay").children].filter(p=>p.dataset.stayName&&dayStayNameKey(p.dataset.stayName)===key);return matches.length===1?matches[0]:null;}
-function requestedStayConsolidation(x,date){const names={"2027-07-21":"goldstreamcampground","2027-07-25":"countrymaplesrvresort","2027-07-27":"englishmanriverfallscampground","2027-07-28":"stamprivercampground","2027-07-29":"surfgrovecampground","2027-07-31":"surfgrovecampground","2027-08-02":"livingforestcampground","2027-08-05":"riversidewhistler","2027-08-06":"capilanoriverrvpark"};return !!x&&!!names[date]&&dayStayNameKey(x.title)===names[date]&&(names[date]!=="englishmanriverfallscampground"||/campground/i.test(x.title)||/🛏/.test(x.icon||""));}
+function requestedStayConsolidation(x,date){const names={"2027-07-21":"goldstreamcampground","2027-07-25":"countrymaplesrvresort","2027-07-27":"englishmanriverfallscampground","2027-07-28":"stamprivercampground","2027-07-29":"surfgrovecampground","2027-07-31":"surfgrovecampground","2027-08-02":"livingforestcampground","2027-08-04":"klahaniecampground","2027-08-05":"riversidewhistler","2027-08-06":"capilanoriverrvpark"};return !!x&&!!names[date]&&dayStayNameKey(x.title)===names[date]&&(names[date]!=="englishmanriverfallscampground"||/campground/i.test(x.title)||/🛏/.test(x.icon||""));}
 function consolidateRequestedStay(card,target){if(!target)return false;const nodes=[...card.children].slice(1);if(nodes.length){const section=document.createElement("details");const h=document.createElement("summary");h.textContent="Ergänzende Tageshinweise";section.append(h,...nodes);target.append(section);}return true;}
 function dayStayStepKey(v){return String(v||"").normalize("NFC").toLowerCase().replace(/^\s*[•-]\s*/,"").replace(/[.!?;]+$/,"").replace(/\s+/g," ").trim();}
 function compactDayStayCard(card,target){if(!target)return false;const seen=new Set(dayReadFields.slice(0,4).flatMap(([key])=>el("day"+key).value.split(/\n+|;\s*/)).map(dayStayStepKey).filter(Boolean));for(const li of [...card.querySelectorAll("li.day-structured-step")])if(seen.has(dayStayStepKey(li.textContent))){const ul=li.parentElement;li.remove();if(!ul.children.length)ul.remove();}
