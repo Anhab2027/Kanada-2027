@@ -568,8 +568,9 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <label for="dayDate">Datum</label>
 <input id="dayDate" type="date" min="2027-07-17" max="2027-08-09" value="2027-07-18" disabled>
 
-<div id="dayRead" aria-live="polite"></div><details class="day-meta"><summary>🎟️ Buchungen und Reisedetails</summary><div id="dayBookings"></div><div id="dayRoute"></div><div id="dayHighlights"></div></details><details class="day-meta" id="dayStayPanel"><summary id="dayStaySummary">🛏️ Unterkunft</summary><div id="dayStay" class="muted" aria-live="polite"></div></details><button id="dayEdit" type="button" disabled>Tagesplanung bearbeiten</button><div id="dayEditor" hidden><div id="dayCardsEditor" hidden><h3>Aktivitäten bearbeiten</h3><div id="dayCardsForm"></div><button type="button" id="dayCardAdd">+ Aktivität hinzufügen</button><details><summary>Bisherige Tagesabschnitte bearbeiten</summary><p>Diese bleiben als zusätzliche Daten erhalten.</p></details></div><label for="dayTitle">Ort / Etappe</label>
+<div id="dayRead" aria-live="polite"></div><details class="day-meta"><summary>🎟️ Buchungen und Reisedetails</summary><div id="dayBookings"></div><div id="dayRoute"></div><div id="dayHighlights"></div></details><details class="day-meta" id="dayStayPanel"><summary id="dayStaySummary">🛏️ Unterkunft</summary><div id="dayStay" class="muted" aria-live="polite"></div></details><button id="dayEdit" type="button" disabled>Tagesplanung bearbeiten</button><div id="dayEditor" hidden><label for="dayTitle">Ort / Etappe</label>
 <input id="dayTitle" maxlength="160" disabled>
+<details class="card-edit"><summary>Tagesablauf bearbeiten</summary>
 <label for="dayMorning">Morgens</label>
 <textarea id="dayMorning" maxlength="10000" disabled></textarea><div class="day-links" id="dayMorningLinks"></div>
 <label for="dayNoon">Mittags</label>
@@ -578,6 +579,8 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <textarea id="dayAfternoon" maxlength="10000" disabled></textarea><div class="day-links" id="dayAfternoonLinks"></div>
 <label for="dayEvening">Abends</label>
 <textarea id="dayEvening" maxlength="10000" disabled></textarea><div class="day-links" id="dayEveningLinks"></div>
+</details>
+<div id="dayCardsEditor" hidden><h3>Aktivitäten bearbeiten</h3><div id="dayCardsForm"></div><button type="button" id="dayCardAdd">+ Aktivität hinzufügen</button></div>
 <label for="dayOptions">Alternativen und besondere Hinweise</label>
 <textarea id="dayOptions" maxlength="10000" disabled></textarea><div class="day-links" id="dayOptionsLinks"></div>
 <div hidden><textarea id="dayPlan" maxlength="10000" disabled></textarea><div class="day-links" id="dayPlanLinks"></div></div>
@@ -663,7 +666,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 
 </div>
 
-<footer>Kanada 2027 · Version 2.0.25</footer>
+<footer>Kanada 2027 · Version 2.0.26</footer>
 
 </main>
 
