@@ -192,3 +192,6 @@ Nutzer wählt Tagesablauf als Überschrift der ergänzenden Tageskarte. Nur Übe
 
 ### 2.0.24 – Tagesablauf unter Unterkunft
 appendAdditionalDayParts fügt die Karte nach unveränderter Duplikatprüfung am Anfang der Aktivitätsliste ein, direkt nach der Unterkunft. Gilt zentral für alle Tage mit ergänzenden Tagesabschnitten; leere Karte entfällt. Nur append zu prepend und Versionsnummer geändert. Daten, Filter, Editor, SW und übrige Kartenreihenfolge unverändert. Skriptsyntax ohne Modulimporte, exakter Rückersetzungsvergleich und erneuter Abruf bestanden. Code be2baa8e400783dd554a839efa029b9e2963e01b. Deployment und iPhone-Test offen.
+
+### 2.0.25 – Einheitliche Aufzählungen in der Tagesplanung
+Tagesablauf, strukturierte Programmpunkte und normale Detail-/Alternativtexte nutzen Listen auch bei Einzelpunkten; ältere Tageszeilen erhalten einen CSS-Aufzählungspunkt, außer Unterkunft und Flugdarstellung. Überschriften, Status, strukturierte Zeiten und Navigationslinks unverändert. Keine Datenmigration, keine Änderung an Editor, Import oder SW. Skriptsyntax ohne Modulimporte, fünf isolierte dayReadText-Tests und erneuter HTML-Abruf bestanden; vollständiger DOM- und iPhone-Test sowie Deployment offen. Code a2fe1279c224044710a7529a7537bd7ad47ee4d6.
