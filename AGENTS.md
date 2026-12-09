@@ -189,3 +189,6 @@ Bei strukturierten Aktivitätskarten zeigt appendAdditionalDayParts zusätzliche
 
 ### 2.0.23 – Tagesablauf
 Nutzer wählt Tagesablauf als Überschrift der ergänzenden Tageskarte. Nur Überschrift und Versionsnummer geändert; Daten, Filterung und Speicherlogik unverändert. Skriptsyntax ohne Modulimporte und identischer erneuter Abruf bestanden. Code 8e340359c5def35fed90709388214b575c23efe1. Deployment und iPhone-Test offen.
+
+### 2.0.24 – Tagesablauf unter Unterkunft
+appendAdditionalDayParts fügt die Karte nach unveränderter Duplikatprüfung am Anfang der Aktivitätsliste ein, direkt nach der Unterkunft. Gilt zentral für alle Tage mit ergänzenden Tagesabschnitten; leere Karte entfällt. Nur append zu prepend und Versionsnummer geändert. Daten, Filter, Editor, SW und übrige Kartenreihenfolge unverändert. Skriptsyntax ohne Modulimporte, exakter Rückersetzungsvergleich und erneuter Abruf bestanden. Code be2baa8e400783dd554a839efa029b9e2963e01b. Deployment und iPhone-Test offen.
