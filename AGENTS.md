@@ -186,3 +186,6 @@ orderedRoutes sortiert nach Datum und innerhalb eines Tages nur bei einer eindeu
 
 ### 2.0.22 – Ergänzende Tagesplanung sichtbar
 Bei strukturierten Aktivitätskarten zeigt appendAdditionalDayParts zusätzliche nichtleere Morgen-/Mittag-/Nachmittag-/Abendtexte in einer sichtbaren Karte. missingDayParts entfernt nur normalisierte exakte Wiederholungen bereits gerenderter Texte; sinngleiche Varianten können weiterhin erscheinen. Keine Migration, keine Änderungen an Speicherlogik, Importen, Häkchen oder SW. Skriptsyntax (ohne Modulimporte), drei isolierte Texttests und erneuter HTML-Abruf bestanden. Code 28eb8468f729c741c0036475429d6ca5b6206738. Deployment, DOM- und iPhone-Test offen.
+
+### 2.0.23 – Tagesablauf
+Nutzer wählt Tagesablauf als Überschrift der ergänzenden Tageskarte. Nur Überschrift und Versionsnummer geändert; Daten, Filterung und Speicherlogik unverändert. Skriptsyntax ohne Modulimporte und identischer erneuter Abruf bestanden. Code 8e340359c5def35fed90709388214b575c23efe1. Deployment und iPhone-Test offen.
