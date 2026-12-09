@@ -195,3 +195,6 @@ appendAdditionalDayParts fügt die Karte nach unveränderter Duplikatprüfung am
 
 ### 2.0.25 – Einheitliche Aufzählungen in der Tagesplanung
 Tagesablauf, strukturierte Programmpunkte und normale Detail-/Alternativtexte nutzen Listen auch bei Einzelpunkten; ältere Tageszeilen erhalten einen CSS-Aufzählungspunkt, außer Unterkunft und Flugdarstellung. Überschriften, Status, strukturierte Zeiten und Navigationslinks unverändert. Keine Datenmigration, keine Änderung an Editor, Import oder SW. Skriptsyntax ohne Modulimporte, fünf isolierte dayReadText-Tests und erneuter HTML-Abruf bestanden; vollständiger DOM- und iPhone-Test sowie Deployment offen. Code a2fe1279c224044710a7529a7537bd7ad47ee4d6.
+
+### 2.0.26 – Tagesablauf im Bearbeitungsmodus
+Ort/Etappe oben, danach echte initial geschlossene Details-Karte Tagesablauf bearbeiten mit den vier unveränderten Eingabefeldern samt Links, danach Aktivitäten bearbeiten. Früherer funktionsloser Details-Hinweis entfernt. Optionen, verstecktes Planfeld, Speicher-/Abbrechen-Funktionen und alle IDs unverändert. Bestehende automatische Textarea-Größenanpassung reagiert auf toggle. Keine Datenmigration, JS- oder SW-Änderung. ID-Vergleich, Reihenfolge, Skriptsyntax ohne Modulimporte und erneuter Abruf bestanden. Code d01392fe22e21da4fb3a6915f00759cf699e73ff. Deployment, iPhone- und tatsächlicher Speichertest offen.
