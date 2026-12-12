@@ -235,3 +235,7 @@ In der Tagesplanung 12px oberer Abstand für direkte stay-navigation-Links nach 
 
 ### 2.0.38 – Doppelte Stellplatzwünsche
 Nutzer bestätigt 2.0.37 optisch auf iPhone. redundantCampWish blendet in campSummary (ohne gebuchten Stellplatz) und campExtraAmenities ausschließlich numerische Wunsch-Kurzzeilen mit gleicher Nummernfolge wie Preference aus, optional mit s.u.-Verweis. Abweichende Nummern, zusätzliche Hinweise und fehlende Preference bleiben erhalten. Keine Änderung gespeicherter Daten, Editor, Import oder SW. Sechs isolierte Vergleichstests und erneuter Abruf bestanden; vollständige Skriptsyntax, Deployment und iPhone-Test offen. HTML-Blob 8daaf75ba751ba2c04e8afc2f4b7c4908abfaa85.
+
+
+### 2.0.39 – Durchgehende Etappennummerierung
+routeMarkerLabels nummeriert alle kanadischen Etappen in orderedRoutes-Reihenfolge unabhängig vom Verkehrsmittel. Liste, Leaflet-Zielmarker und Offline-Detailkarte verwenden dieselben Nummern; wiederholte Zielkoordinaten erhalten seitlich versetzte Marker. Klick auf Listennummer öffnet den zur Etappen-ID passenden Kartenmarker. Unbekannte Koordinaten bleiben in der Liste nummeriert, Kartenklick deaktiviert; Offline-Hinweise enthalten Nummern. Deutsche Abschnitte und Flüge bleiben unnummeriert. Fährlinien, Verkehrsmittelsymbole, Startillustration, Daten, Importe und SW unverändert. Erneuter Abruf und statische Prüfung der gemeinsamen Nummerierungslogik bestanden; vollständige Skriptsyntax, DOM, Markerüberlappung, Deployment und iPhone-Test offen. HTML-Blob 2e9afbf285e1dddc9089c09ac592dd04c76de45c.
