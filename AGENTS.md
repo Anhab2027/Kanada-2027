@@ -243,3 +243,7 @@ routeMarkerLabels nummeriert alle kanadischen Etappen in orderedRoutes-Reihenfol
 
 ### 2.0.40–2.0.42 – Kartenmarker und Unterkunftstelefone
 spreadRouteLabels entzerrt Zielmarker in Bildschirmkoordinaten, online mit Neuberechnung bei Zoom, Bewegung und Größe, offline mit SVG-Verbindungslinien. 2.0.42 verwendet feinere radiale Suchschritte und zIndexOffset 10000 für Nummernmarker. Screenshot 2.0.40 bestätigt verbesserte Abstände, aber Überdeckung bei Victoria; erneute Sichtprüfung offen. stayPhoneLink zeigt vorhandene Telefonnummern in Tagesplanung und Unterkunftsdetails als tel-Link, sofern plausibel; gespeicherte Werte bleiben unverändert. Fehlende Nummern separat ergänzen, keine privaten Daten im Repository. Keine Firestore-, Import- oder SW-Änderung. Erneuter Abruf 2.0.42 bestätigt; vollständige Syntax-, DOM-, iPhone- und Offline-Prüfung offen. HTML-Blob b111642d6de63f394523c1eb8407ff6186bded28.
+
+
+### 2.0.43 – Ergänzende Unterkunftstelefone
+Screenshot bestätigt Lesbarkeit aller 19 Nummern in 2.0.42. publicStayPhone ergänzt in der Leseansicht fehlende Telefonnummern für 14 bekannte Unterkunftsnamensgruppen anhand normalisierter Namen; gespeicherte Phone-Werte haben Vorrang. Öffentliche Kontaktangaben mit Quellenhinweisen im Code; keine Änderung privater Firestore-Daten, Importe oder SW. Unbekannte Namensvarianten und Aktualität der Telefonnummern bei Reisebeginn erneut prüfen. Keine vollständige Live-Daten-, Syntax-, DOM- oder Offline-Prüfung. HTML-Blob 355fb40a3132fa49af1a51f962c2f964b8598b7a.
