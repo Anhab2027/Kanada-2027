@@ -232,3 +232,6 @@ In der strukturierten Tagesplanung nach Zusammenführung der Unterkunftskarten d
 
 ### 2.0.37 – Abstand vor Unterkunftsnavigation
 In der Tagesplanung 12px oberer Abstand für direkte stay-navigation-Links nach einem Absatz in dayStay. Homepage-Abstand unverändert; Unterkunftsübersicht und Highlights besitzen bereits eigene Abstände. Nur CSS und Versionsnummer geändert, exakter Rückersetzungsvergleich und erneuter Abruf bestanden. Keine JS-, Daten-, Import- oder SW-Änderung. Screenshot zeigt Goldstream am 22.07. ohne zusätzlichen Navigationsbereich; vollständige Deduplizierungsprüfung bleibt offen. Deployment und visuelle iPhone-Prüfung der neuen Version offen. HTML-Blob 5f6aaef11d000373c0ca58f56573733880491b8b.
+
+### 2.0.38 – Doppelte Stellplatzwünsche
+Nutzer bestätigt 2.0.37 optisch auf iPhone. redundantCampWish blendet in campSummary (ohne gebuchten Stellplatz) und campExtraAmenities ausschließlich numerische Wunsch-Kurzzeilen mit gleicher Nummernfolge wie Preference aus, optional mit s.u.-Verweis. Abweichende Nummern, zusätzliche Hinweise und fehlende Preference bleiben erhalten. Keine Änderung gespeicherter Daten, Editor, Import oder SW. Sechs isolierte Vergleichstests und erneuter Abruf bestanden; vollständige Skriptsyntax, Deployment und iPhone-Test offen. HTML-Blob 8daaf75ba751ba2c04e8afc2f4b7c4908abfaa85.
