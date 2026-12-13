@@ -298,3 +298,7 @@ Checklisten und Reisekontakte als zwei Reiter im vorhandenen booking-views-Desig
 
 ### 2.0.56 – Feinschliff Reisekontakte
 2.0.55 Kontaktreiter per iPhone-Screenshot sichtbar. Notruf & Soforthilfe mit explizit dimensioniertem rotem Telefon-SVG; Medizinische Hilfe nur in der Anzeige als Krankenhäuser & Ärzte bezeichnet (gespeicherte Kategorie unverändert). Kontakt-hinzufügen-Button volle Breite. Kontaktimport nach Mehr / Sicherung und Import / Erweiterte Importfunktionen verschoben, eigene Statusanzeige, ohne vorherigen Kontaktseitenabruf nutzbar; weiterhin transaktional ausschließlich fehlende Kontakte ergänzen, UID/Epoch, Online- und Ansicht-Modus-Schutz erhalten. Keine Änderung privater Daten, Häkchen, Importformat oder SW. Syntax beider Skripte und statische ID-/Positionsprüfung bestanden, HTML erneut abgerufen. Veröffentlichung, iPhone-Anzeige, tatsächlicher zentraler Import und Offline-Test offen. Code 1916bade19b2b1949aea13b57d911c58783ead8d; Blob 4567785fb91ed77cb811382c0bb4ded095cc311f.
+
+
+### 2.0.57 – Notfall & Kontakte
+Reiterbeschriftung in Check & Help von Reisekontakte auf Notfall & Kontakte geändert. Technische IDs, Importbezeichnung, Daten, Häkchen und Offline-Logik unverändert vorgesehen. HTML erneut abgerufen, beide Skripte syntaktisch geprüft (ohne Modulimporte). Veröffentlichung und iPhone-Sichtprüfung offen. HTML-Blob 7179b3536a10f32535e15b7d0031e2878b6b1361.
