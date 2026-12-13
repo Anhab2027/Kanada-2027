@@ -667,7 +667,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 
 </div>
 
-<footer>Kanada 2027 · Version 2.0.46</footer>
+<footer>Kanada 2027 · Version 2.0.47</footer>
 
 </main>
 
@@ -1096,6 +1096,13 @@ function bkFileImportPreview(){const box=el("bkFileImportRows");box.replaceChild
 el("bkFileImportFile").onchange=async()=>{bkFileImportData=[];el("bkFileImportRows").replaceChildren();el("bkFileImportApply").disabled=true;const file=el("bkFileImportFile").files[0],epoch=bkEpoch;if(!file||!bkReady)return;try{if(file.size>500000)throw Error("Datei zu groß");const raw=JSON.parse(await file.text());if(epoch!==bkEpoch||el("bkFileImportPanel").hidden||el("bkFileImportFile").files[0]!==file)return;if(!Array.isArray(raw.items)||raw.items.length>100||!raw.items.length)throw Error("Ungültige Buchungsliste");const date=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;const parsed=raw.items.map(o=>{if(!o||typeof o!=="object")throw Error("Ungültiger Eintrag");const x=Object.fromEntries(bkFields.map(k=>[k,typeof o[k]==="string"?o[k].trim():""]));x.aliases=Array.isArray(o.aliases)?o.aliases.filter(a=>typeof a==="string").slice(0,20):[];if(!x.Name||!["Offen","Bestätigt"].includes(x.State)||[x.Date,x.Release].some(v=>v&&!date(v))||!["","Bestätigt","Voraussichtlich","Prüfdatum"].includes(x.ReleaseKind)||bkFields.some(k=>x[k].length>5000)||[x.Link].some(v=>v&&!/^https?:\/\//i.test(v))||[x.Time,x.ReleaseTime].some(v=>v&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(v)))throw Error("Ungültige Daten: "+x.Name);return x;});if(new Set(parsed.map(x=>bkFileImportNorm(x.Name))).size!==parsed.length)throw Error("Doppelte Namen in Datei");bkFileImportData=parsed;bkFileImportEpoch=epoch;el("bkFileImportInfo").textContent=parsed.length+" Einträge geladen. Bitte Auswahl prüfen.";bkFileImportPreview();}catch(e){el("bkFileImportInfo").textContent="Importdatei nicht lesbar: "+e.message;}};
 el("bkFileImportApply").onclick=async()=>{if(!currentUser||!bkReady||bkBusy||bkFileImportEpoch!==bkEpoch)return;const selected=[...el("bkFileImportRows").querySelectorAll("input:checked:not(:disabled)")].map(c=>bkFileImportData[Number(c.dataset.index)]);if(!selected.length)return;if(!confirm(selected.length+" ausgewählte Buchungen übernehmen? Vorhandene Werte werden nicht überschrieben."))return;const user=currentUser,epoch=bkEpoch;bkBusy=true;el("bkFileImportApply").disabled=true;el("bookingSave").disabled=true;renderBookings();try{const ref=doc(db,"users",user.uid,"travel","test-bookings");const snap=await getDoc(ref);if(epoch!==bkEpoch)return;const next=Array.isArray(snap.data()?.items)?[...snap.data().items]:[];let count=0;for(const x of selected){const m=bkFileImportMatch(x,next);if(m.length>1)continue;const fields=Object.fromEntries(bkFields.map(k=>[k,x[k]]));if(!m.length){next.push({...fields,id:crypto.randomUUID()});count++;}else{const old=m[0],patch=Object.fromEntries(bkFields.filter(k=>!String(old[k]||"").trim()&&x[k]).map(k=>[k,x[k]]));if(Object.keys(patch).length){next[next.indexOf(old)]={...old,...patch};count++;}}}if(count)await setDoc(ref,{items:next},{merge:true});if(epoch===bkEpoch){bookings=next;bkFileImportReset();el("bookingStatus").textContent=count+" Buchungen übernommen oder ergänzt.";}}catch(e){if(epoch===bkEpoch)el("bkFileImportInfo").textContent="Import fehlgeschlagen: "+(e.code||e.message);}finally{bkBusy=false;el("bookingSave").disabled=!bkReady;el("bkFileImportApply").disabled=!bkFileImportData.length;renderBookings();}};
 const dayList = el("dayList");
+function focusDayInList(){
+ if(el("days").hidden||!dayList.clientWidth)return;
+ const selected=dayList.querySelector('button[aria-pressed="true"]');
+ if(!selected)return;
+ const listRect=dayList.getBoundingClientRect(),buttonRect=selected.getBoundingClientRect();
+ dayList.scrollLeft=Math.max(0,Math.min(dayList.scrollWidth-dayList.clientWidth,dayList.scrollLeft+buttonRect.left-listRect.left+(buttonRect.width-dayList.clientWidth)/2));
+}
 function renderDayList(){
   dayList.replaceChildren();
   const format = new Intl.DateTimeFormat("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",timeZone:"UTC"});
@@ -1197,6 +1204,7 @@ async function loadDay() {
  renderDayRoute();
   renderDayBookings();
   renderDayList();
+  focusDayInList();
   renderDayStay();
   const request = ++dayRequest;
   const user = currentUser;
@@ -1312,7 +1320,7 @@ function openRegularPage(page){
  if(page!=="days"){showPage(page);return;}
  if(dayBusy||dayEditing){if(el("days").hidden)showPage("days");return;}
  const date=travelToday();
- if(date&&currentUser){const changed=el("dayDate").value!==date;el("dayDate").value=date;showPage("days");if(changed||!dayLoaded)loadDay();else renderDayRead();}else showPage("days");
+ if(date&&currentUser){const changed=el("dayDate").value!==date;el("dayDate").value=date;showPage("days");if(changed||!dayLoaded)loadDay();else{renderDayRead();focusDayInList();}}else showPage("days");
 }
 el("travelTestDate").onchange=()=>{travelTestDate=el("travelTestDate").value;el("travelTestStatus").textContent=travelTestDate?"Testdatum aktiv (bis zum Neuladen).":"Automatischer Reisemodus.";};
 el("travelTestOpen").onclick=()=>openRegularPage("days");
