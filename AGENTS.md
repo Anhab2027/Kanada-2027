@@ -286,3 +286,7 @@ Patch v1 erlaubt zusätzlich test-contacts ausschließlich für bestehende IDs u
 
 ### 2.0.53 – Reisekontakte unter Checklisten
 Erster Kategoriebutton vor clList, ohne Häkchen und Fortschrittszählung, öffnet bestehende Kontaktseite. Zugang unter Mehr entfernt; Startseitenlink im Reisemodus bleibt. Keine zusätzlichen Querverweise. Kontaktseite markiert Checklisten-Navigation aktiv. Bestehende Kontaktseite, Firebase, Import, Offline-Logik und SW unverändert. Syntaxprüfung ohne Modulimporte, statische Prüfung der zwei Zugänge, Reihenfolge, unveränderte Kontaktseite und erneuter Abruf bestanden. Deployment, iPhone- und Offline-Test offen. Code f417e48df197579b699a9d3b011b7d9dcaff88e1; Blob 70d79d3432ee99953e7869e102a5927f8b6f69ff.
+
+
+### 2.0.54 – Check & Help
+Startkacheltitel und textuelle Seitenüberschrift auf Check & Help geändert. Bilddateien, Kategorien, Kontaktzugänge, technische IDs, Fortschritt, Daten, Import, Offlineexport und SW unverändert. Eingebettete Schrift im bisherigen Banner nicht geändert. Exakter Rückersetzungsvergleich, Syntaxprüfung beider Skripte ohne Modulimporte und erneuter Abruf bestanden. Veröffentlichung und visuelle iPhone-Prüfung offen. Code fee9a95fa7e95ecd37e686eb8aae226b4e9bea92; Blob 4416d9e6a4361605e4daeac49de51e0904f714ea.
