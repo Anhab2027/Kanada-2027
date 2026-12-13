@@ -274,3 +274,7 @@ Nutzer bestätigt erheblich schnelleren Start in 2.0.48. Neue Seite contacts unt
 
 ### 2.0.50 – Einheitliches Reisekontakt-Design
 2.0.49 per Nutzer-Screenshot mit importierter Versicherungskarte auf iPhone bestätigt. Reisekontakte optisch an Highlights angepasst: Kategorienüberschriften, rote SVG-Symbole, Inter-Titel, helle kompakte Karten, rote Links, beschriftete Felder, Details mit Trennlinien und Chevron, hervorgehobene 911. Unbekannte Kategorien bleiben sichtbar. Keine Änderung an gespeicherten Daten, Import, Offline-Logik, SW oder anderen Seitenlayouts. Syntaxprüfung ohne Modulimporte und erneuter Abruf bestanden; visuelle iPhone-Prüfung, Deployment und Offline-Test offen. Code ee0aa3ea2a2ebea5daea59d110f947561258d746; Blob 0408f0630fa267c4ff977e09711516686854724e.
+
+
+### 2.0.51 – Stichpunkte bei Reisekontakten
+2.0.50 optisch per Nutzer-Screenshot bestätigt. rcNoteLines stellt jede nichtleere Hinweiszeile als Listenpunkt dar, entfernt vorhandene führende Aufzählungszeichen mit nachfolgendem Leerraum nur in der Anzeige und erhält automatische Zeilenumbrüche innerhalb eines Punktes. Auch Einzelhinweise als Stichpunkt; separate Links bleiben unverändert. Keine Änderung an gespeicherten Kontakten, Import, Offline-Logik, SW oder anderen Ansichten. Skriptsyntax ohne Modulimporte, fünf isolierte Textfälle und erneuter Abruf bestanden. Veröffentlichung, tatsächliche iPhone-Darstellung und Offline-Test offen. Code c7accac865dbacef87ba3cacb81d42e8895de9fb; Blob 73985d676f29ca2f59453cab97bd0e68921c9a88.
