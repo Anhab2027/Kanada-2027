@@ -451,6 +451,9 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 #contacts .rc-card summary:after{content:"";width:9px;height:9px;border-right:2px solid #254657;border-bottom:2px solid #254657;transform:rotate(45deg);margin-right:5px;flex-shrink:0}
 #contacts .rc-card details[open]>summary:after{transform:rotate(225deg)}
 #contacts .rc-card details p{font-size:14px;line-height:1.5;margin:8px 0 12px}
+#contacts .rc-note-list{list-style-type:disc;list-style-position:outside;padding:0 0 0 20px;margin:8px 0 12px;font-size:14px;line-height:1.5}
+#contacts .rc-note-list li{display:list-item;margin:0 0 5px;padding:0;white-space:pre-wrap}
+#contacts .rc-note-list li:last-child{margin-bottom:0}
 #contacts .rc-card .item-edit{font-size:14px;min-height:44px;margin:4px 0 0}
 #contacts .rc-emergency-main{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #C8102E;border-radius:10px;background:#fff;margin:8px 0;min-height:44px}
 #contacts .rc-emergency-main strong{font-size:30px;line-height:1}
@@ -691,7 +694,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 
 </div>
 
-<footer>Kanada 2027 · Version 2.0.50</footer>
+<footer>Kanada 2027 · Version 2.0.51</footer>
 
 </main>
 
@@ -1368,13 +1371,14 @@ function validContacts(data){
 function rcNorm(v){return String(v||"").trim().toLowerCase();}
 function rcRef(uid){return doc(db,"users",uid,"travel","test-contacts");}
 function rcReset(){rcEpoch++;rcItems=[];rcReady=false;rcBusy=false;rcEdit=null;el("rcForm").hidden=true;el("rcForm").reset();el("rcFile").value="";el("rcList").replaceChildren();el("rcStatus").textContent="";}
+function rcNoteLines(value){return String(value||"").split(/\r\n|\r|\n/).map(line=>line.trim().replace(/^[•–—-]\s+/,"").trim()).filter(Boolean);}
 function rcRender(){
  const box=el("rcList");box.replaceChildren();el("rcManage").hidden=viewOnly||!navigator.onLine||!rcReady;
  const groups=["Versicherungen","Wohnmobil","Fähren und Straßenverkehr","Flugreise","Reisedokumente","Medizinische Hilfe"];
  const rank=x=>groups.includes(x.Category)?groups.indexOf(x.Category):99;const list=[...rcItems].sort((a,b)=>rank(a)-rank(b)||String(a.Category||"").localeCompare(String(b.Category||""),"de"));let lastGroup=null,section=box;
  for(const x of list){const group=x.Category||"Weitere Kontakte";if(group!==lastGroup){section=document.createElement("section");section.className="rc-group";const title=document.createElement("h3");title.className="rc-group-title";title.textContent=group;section.append(title);box.append(section);lastGroup=group;}const card=document.createElement("article");card.className="card rc-card";const h=document.createElement("h3");h.textContent=x.Name;redCardTitle(h,({"Versicherungen":"shield","Wohnmobil":"▣","Fähren und Straßenverkehr":"⚓","Flugreise":"plane","Reisedokumente":"▤","Medizinische Hilfe":"medical"})[group]||"phone");card.append(h);
  for(const k of ["Phone","Phone2","Email","Number","Address","Website"]){if(!x[k])continue;const p=document.createElement("p");p.className="rc-field";const label=document.createElement("span");label.className="rc-label";label.textContent=rcLabels[k];p.append(label);const a=document.createElement("a");const v=x[k].trim();const number=v.replace(/[\s().-]/g,"");let href="";if(k.startsWith("Phone")&&/^\+?\d{3,15}$/.test(number))href="tel:"+number;else if(k==="Email"&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))href="mailto:"+v;else if(k==="Website"&&/^https?:\/\//i.test(v))href=v;if(href){a.href=href;a.textContent=k==="Website"?"Offizielle Webseite öffnen":v;if(k==="Website"){a.target="_blank";a.rel="noopener noreferrer";}p.append(a);}else p.append(document.createTextNode(v));card.append(p);}
- if(x.Note||x.Links){const d=document.createElement("details"),sum=document.createElement("summary");sum.textContent="Hinweise und weitere Links";d.className="rc-details";d.append(sum);if(x.Note){const p=document.createElement("p");p.style.whiteSpace="pre-wrap";p.textContent=x.Note;d.append(p);}for(const url of String(x.Links||"").split("\n").map(v=>v.trim()).filter(v=>/^https?:\/\//i.test(v))){const p=document.createElement("p"),a=document.createElement("a");a.href=url;a.textContent=url;a.target="_blank";a.rel="noopener noreferrer";a.style.overflowWrap="anywhere";p.append(a);d.append(p);}card.append(d);}
+ if(x.Note||x.Links){const d=document.createElement("details"),sum=document.createElement("summary");sum.textContent="Hinweise und weitere Links";d.className="rc-details";d.append(sum);if(x.Note){const lines=rcNoteLines(x.Note);if(lines.length){const ul=document.createElement("ul");ul.className="rc-note-list";for(const line of lines){const li=document.createElement("li");li.textContent=line;ul.append(li);}d.append(ul);}}for(const url of String(x.Links||"").split("\n").map(v=>v.trim()).filter(v=>/^https?:\/\//i.test(v))){const p=document.createElement("p"),a=document.createElement("a");a.href=url;a.textContent=url;a.target="_blank";a.rel="noopener noreferrer";a.style.overflowWrap="anywhere";p.append(a);d.append(p);}card.append(d);}
  if(!viewOnly&&navigator.onLine&&rcReady){const b=document.createElement("button");b.type="button";b.className="link item-edit";b.textContent="Bearbeiten";b.onclick=()=>rcOpen(x);card.append(b);}section.append(card);}
 }
 async function rcLoad(){const user=currentUser;if(!user||rcBusy||!el("rcForm").hidden)return;const epoch=++rcEpoch;rcReady=false;el("rcStatus").textContent="Kontakte werden geladen …";rcRender();const ref=rcRef(user.uid);
