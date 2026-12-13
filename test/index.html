@@ -492,7 +492,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <section id="overview" class="page">
 <img class="coast-photo" src="../pacific-coast.PNG" alt="Pazifikküste von Vancouver Island">
 
-<div class="card countdown-card" style="text-align:center;">
+<div id="homeCountdown" class="card countdown-card" style="text-align:center;">
   <div class="eyebrow">
     DAS ABENTEUER BEGINNT
   </div>
@@ -508,7 +508,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
   <div style="width:45px;height:2px;background:#C8102E;margin:7px auto 0;"></div>
 </div>
 
-<div class="card home-route-card"><h2>Unsere Rundreise</h2><div id="homeMap" style="height:220px;border-radius:12px;z-index:0"></div><button class="link" data-go="route">Gesamte Reiseroute öffnen →</button></div><div class="dashboard-grid photo-tiles" id="homeTiles">
+<div id="homeTravel" class="card countdown-card" style="text-align:center;" hidden><div id="homeTravelLabel" class="eyebrow"></div><div id="homeTravelDay" class="amount" style="font-size:28px;margin:3px 0;"></div><p id="homeTravelDate" style="font-size:13px;margin:3px 0;color:#254657;"></p><p id="homeTravelTitle" style="font-weight:600;margin:6px 0;" hidden></p><button id="homeTravelOpen" type="button" class="link" data-go="days">Heutige Tagesplanung öffnen →</button><div style="width:45px;height:2px;background:#C8102E;margin:7px auto 0;"></div></div><div class="card home-route-card"><h2>Unsere Rundreise</h2><div id="homeMap" style="height:220px;border-radius:12px;z-index:0"></div><button class="link" data-go="route">Gesamte Reiseroute öffnen →</button></div><div class="dashboard-grid photo-tiles" id="homeTiles">
 
   <button class="dashboard-tile" data-go="days"><img class="tile-photo" hidden alt="" src="../Kachel-Tagesplanung.jpg" onload="this.hidden=false" onerror="this.hidden=true">
     <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 18h2"/></svg>
@@ -667,7 +667,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 
 </div>
 
-<footer>Kanada 2027 · Version 2.0.45</footer>
+<footer>Kanada 2027 · Version 2.0.46</footer>
 
 </main>
 
@@ -1283,12 +1283,31 @@ function wxSuggest(){const date=el("dayDate").value;el("wxDate").textContent="Re
 function wxCode(c){return c===0?"☀️ Sonnig":c<=2?"🌤️ Teilweise bewölkt":c===3?"☁️ Bewölkt":c<=48?"🌫️ Nebel":c<=57?"🌦️ Nieselregen":c<=67?"🌧️ Regen":c<=77?"❄️ Schnee":c<=82?"🌧️ Schauer":c<=86?"❄️ Schneeschauer":"⛈️ Gewitter";}
 async function wxLoad(){const place=el("wxPlace").value.trim();if(!place)return;const epoch=++wxEpoch;wxController?.abort();wxController=new AbortController();const signal=wxController.signal;const box=el("wxResults");box.replaceChildren();el("wxStatus").textContent="Wetter wird geladen …";try{let match=wxMatch(place);if(!match){const g=await fetch("https://geocoding-api.open-meteo.com/v1/search?count=10&language=de&format=json&name="+encodeURIComponent(place),{signal});if(!g.ok)throw Error("Ortssuche fehlgeschlagen");const a=(await g.json()).results||[];const r=a.find(x=>x.country_code==="CA"&&x.admin1==="British Columbia")||a.find(x=>x.country_code==="CA")||a[0];if(!r)throw Error("Ort nicht gefunden");match=[[r.name,r.admin1,r.country].filter(Boolean).join(", "),r.latitude,r.longitude];}const q=new URLSearchParams({latitude:match[1],longitude:match[2],timezone:"auto",forecast_days:"7",current:"temperature_2m,weather_code,wind_speed_10m",daily:"weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max"});const res=await fetch("https://api.open-meteo.com/v1/forecast?"+q,{signal});if(!res.ok)throw Error("Wetterdienst nicht erreichbar");const w=await res.json();if(epoch!==wxEpoch)return;const d=w.daily,c=w.current;const date=el("dayDate").value;el("wxStatus").textContent=match[0]+" · "+(d.time.includes(date)?"Vorhersage für Reisetag verfügbar":"Für den gewählten Reisetag noch keine Vorhersage verfügbar. Angezeigt wird das aktuelle Wetter.");const card=(title,lines,cls="")=>{const div=document.createElement("div");div.className="wx-card "+cls;const h=document.createElement("h3");h.textContent=title;div.append(h);for(const line of lines){const p=document.createElement("p");p.textContent=line;if(/°C/.test(line))p.className="wx-temperature";div.append(p);}box.append(div);};const fmt=(n,u)=>Number.isFinite(n)?Math.round(n)+" "+u:"–";card("Aktuell",[wxCode(c.weather_code)+" · "+fmt(c.temperature_2m,"°C"),"Wind: "+fmt(c.wind_speed_10m,"km/h"),"Stand: "+c.time.replace("T"," ")+" Ortszeit"]);for(let i=0;i<d.time.length;i++)card(d.time[i].split("-").reverse().join(".")+(d.time[i]===date?" · Reisetag":""),[wxCode(d.weather_code[i]),fmt(d.temperature_2m_min[i],"°C")+" / "+fmt(d.temperature_2m_max[i],"°C"),"Regenwahrscheinlichkeit: "+fmt(d.precipitation_probability_max[i],"%"),"Max. Wind: "+fmt(d.wind_speed_10m_max[i],"km/h")],d.time[i]===date?"wx-trip":"");}catch(e){if(epoch===wxEpoch&&e.name!=="AbortError")el("wxStatus").textContent="Wetter konnte nicht geladen werden: "+e.message;}}
 el("wxLoad").onclick=wxLoad;el("wxAuto").onclick=wxSuggest;
+function travelLocalDate(now=new Date()){
+ const p=new Intl.DateTimeFormat("en-CA",{year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now);const part=k=>p.find(x=>x.type===k).value;return part("year")+"-"+part("month")+"-"+part("day");
+}
 function travelToday(now=new Date(),testDate=travelTestDate){
  if(testDate&&testDate>="2027-07-17"&&testDate<="2027-08-09")return testDate;
- const dateIn=zone=>{const p=new Intl.DateTimeFormat("en-CA",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now);const part=k=>p.find(x=>x.type===k).value;return part("year")+"-"+part("month")+"-"+part("day");};
- const local=dateIn(Intl.DateTimeFormat().resolvedOptions().timeZone);
- return local>="2027-07-17"&&local<="2027-08-09"?local:"";
+ const local=travelLocalDate(now);return local>="2027-07-17"&&local<="2027-08-09"?local:"";
 }
+let homeTravelRequest=0;
+async function renderHomeTravel(){
+ const request=++homeTravelRequest,now=new Date(),date=travelToday(now),local=travelLocalDate(now),user=currentUser;
+ const ended=!date&&local>"2027-08-09";
+ el("homeCountdown").hidden=!!date||ended;el("homeTravel").hidden=!date&&!ended;
+ el("homeTravelTitle").hidden=true;el("homeTravelTitle").textContent="";
+ el("homeTravelOpen").hidden=!date;
+ if(!date){if(ended){el("homeTravelLabel").textContent="KANADA 2027";el("homeTravelDay").textContent="Unsere Reise ist vorbei";el("homeTravelDate").textContent="17. Juli – 9. August 2027";}else el("countdown").textContent=Math.max(0,Math.round((Date.parse("2027-07-18")-Date.parse(local))/86400000));return;}
+ el("homeTravelLabel").textContent=travelTestDate?"REISEMODUS · TEST":"UNSER ABENTEUER";
+ el("homeTravelDay").textContent="Reisetag "+(Math.round((Date.parse(date)-Date.parse("2027-07-17"))/86400000)+1)+" von 24";
+ el("homeTravelDate").textContent=new Intl.DateTimeFormat("de-DE",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(date+"T12:00:00Z"));
+ if(!user)return;
+ const showTitle=data=>{if(request!==homeTravelRequest||currentUser?.uid!==user.uid||travelToday()!==date)return;const title=String(data?.title||"").trim();el("homeTravelTitle").textContent=title;el("homeTravelTitle").hidden=!title;};
+ const ref=doc(db,"users",user.uid,"travel","test-day-"+date);
+ const pending=()=>dayQueue(user.uid)[date]?.patch;
+ try{if(dayLoaded&&el("dayDate").value===date&&!dayEditing)showTitle({title:el("dayTitle").value});else{try{showTitle({...offlineSnapshot(ref).data(),...pending()});}catch(e){}const snap=await getDoc(ref);showTitle({...snap.data(),...pending()});}}catch(e){}
+}
+
 function openRegularPage(page){
  if(page!=="days"){showPage(page);return;}
  if(dayBusy||dayEditing){if(el("days").hidden)showPage("days");return;}
@@ -1314,7 +1333,7 @@ document.querySelectorAll("nav button").forEach(button => {
 button.classList.toggle("active", button.dataset.page === page);
 });
 window.scrollTo(0,0);
-if(page==="overview")openHomeMap();if(page==="route"){if(el("tripMapPanel").hidden)el("tripMapToggle").click();else if(tripMap){tripMap.invalidateSize();refreshTripMap();}}
+if(page==="overview"){openHomeMap();renderHomeTravel();}if(page==="route"){if(el("tripMapPanel").hidden)el("tripMapToggle").click();else if(tripMap){tripMap.invalidateSize();refreshTripMap();}}
 }
 
 document.querySelectorAll("nav button[data-page]").forEach(button => {
@@ -1327,10 +1346,7 @@ button.addEventListener("click", () => openRegularPage(button.dataset.go));
 
 showPage("overview");
 
-const today = new Date();
-today.setHours(0,0,0,0);
-const departure = new Date(2027,6,18);
-el("countdown").textContent = Math.max(0,Math.round((departure-today)/86400000));
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!el("overview").hidden)renderHomeTravel();});
 
 el("loginForm").addEventListener("submit", async event => {
 
