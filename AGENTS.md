@@ -290,3 +290,7 @@ Erster Kategoriebutton vor clList, ohne Häkchen und Fortschrittszählung, öffn
 
 ### 2.0.54 – Check & Help
 Startkacheltitel und textuelle Seitenüberschrift auf Check & Help geändert. Bilddateien, Kategorien, Kontaktzugänge, technische IDs, Fortschritt, Daten, Import, Offlineexport und SW unverändert. Eingebettete Schrift im bisherigen Banner nicht geändert. Exakter Rückersetzungsvergleich, Syntaxprüfung beider Skripte ohne Modulimporte und erneuter Abruf bestanden. Veröffentlichung und visuelle iPhone-Prüfung offen. Code fee9a95fa7e95ecd37e686eb8aae226b4e9bea92; Blob 4416d9e6a4361605e4daeac49de51e0904f714ea.
+
+
+### 2.0.55 – Check & Help mit Reitern
+Checklisten und Reisekontakte als zwei Reiter im vorhandenen booking-views-Design innerhalb der Checklisten-Seite. Standard Checklisten; Fortschritt und Aufgabenformular nur dort. Kontaktbereich mit unveränderten IDs verschoben; statischer Notruf und dynamische vorhandene Kategorien einzeln aufklappbar, rote Symbole, offene Gruppen bei Neurendern erhalten, bei Auth-Wechsel zurückgesetzt. Startseiten-Kontaktlink und bisheriger separater Zugang entfernt. Reiterwechsel bei sichtbaren Editoren oder laufender Kontakttransaktion gesperrt. Keine Daten-, Import-, SW- oder Regeländerung. Syntax beider Skripte und erneuter Abruf bestanden; vollständiger DOM-, Deployment-, iPhone- und Offline-Test offen. Code 8bda1abb2e0ecdbb988c36a25cadd82eca29873c; Blob fd92d6341c3ad1a4a509a97b023f33ead743705c.
