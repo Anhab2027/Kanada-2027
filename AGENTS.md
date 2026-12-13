@@ -282,3 +282,7 @@ Nutzer bestätigt erheblich schnelleren Start in 2.0.48. Neue Seite contacts unt
 
 ### 2.0.52 – Reisekontakt-Patch
 Patch v1 erlaubt zusätzlich test-contacts ausschließlich für bestehende IDs und String-Feld Note (alter und neuer Wert String, neuer Wert max. 10000 Zeichen); keine Neuanlage oder Änderung anderer Kontaktfelder. Vor transaktionalem Schreiben validContacts auf Gesamtdokument anwenden; UID und Ansicht-Modus erneut prüfen. Altwertvergleich, Wiederholbarkeit und bestehende Patchformate erhalten. Keine privaten Daten im Repository, kein SW-Eingriff. Syntaxprüfung ohne Modulimporte, fünf isolierte Validierungsfälle und erneuter Abruf bestanden. Live-Import, Deployment und iPhone-Test offen. Code cd70a0da0ac22beab11ff2dcb157b06885506c63; Blob dc1ee5964543d45bf99e530e09c42d605eb27d5c. Private Inhaltsänderungen ausschließlich separat per Patch.
+
+
+### 2.0.53 – Reisekontakte unter Checklisten
+Erster Kategoriebutton vor clList, ohne Häkchen und Fortschrittszählung, öffnet bestehende Kontaktseite. Zugang unter Mehr entfernt; Startseitenlink im Reisemodus bleibt. Keine zusätzlichen Querverweise. Kontaktseite markiert Checklisten-Navigation aktiv. Bestehende Kontaktseite, Firebase, Import, Offline-Logik und SW unverändert. Syntaxprüfung ohne Modulimporte, statische Prüfung der zwei Zugänge, Reihenfolge, unveränderte Kontaktseite und erneuter Abruf bestanden. Deployment, iPhone- und Offline-Test offen. Code f417e48df197579b699a9d3b011b7d9dcaff88e1; Blob 70d79d3432ee99953e7869e102a5927f8b6f69ff.
